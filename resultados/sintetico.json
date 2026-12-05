@@ -1,519 +1,509 @@
 {
  "pesos": [
   {
-   "pais": "Nueva Zelanda",
-   "peso": 0.5976
+   "pais": "Noruega",
+   "peso": 0.3461
+  },
+  {
+   "pais": "Reino Unido",
+   "peso": 0.2462
   },
   {
    "pais": "Hungría",
-   "peso": 0.2173
-  },
-  {
-   "pais": "Noruega",
-   "peso": 0.07
-  },
-  {
-   "pais": "Turquía",
-   "peso": 0.0642
+   "peso": 0.1522
   },
   {
    "pais": "Suecia",
-   "peso": 0.051
+   "peso": 0.1439
+  },
+  {
+   "pais": "Turquía",
+   "peso": 0.0662
+  },
+  {
+   "pais": "Sudáfrica",
+   "peso": 0.0454
   }
  ],
  "serie": [
   {
    "real": 13.2527,
-   "sintetico": 14.3559,
-   "brecha": -1.1032,
+   "sintetico": 14.62,
+   "brecha": -1.3673,
    "anio": 2023,
    "mes": 1
   },
   {
    "real": 13.2829,
-   "sintetico": 14.0764,
-   "brecha": -0.7935,
+   "sintetico": 14.2872,
+   "brecha": -1.0043,
    "anio": 2023,
    "mes": 2
   },
   {
    "real": 13.3436,
-   "sintetico": 13.6887,
-   "brecha": -0.3451,
+   "sintetico": 13.7754,
+   "brecha": -0.4318,
    "anio": 2023,
    "mes": 3
   },
   {
    "real": 12.8218,
-   "sintetico": 12.5971,
-   "brecha": 0.2247,
+   "sintetico": 12.6942,
+   "brecha": 0.1276,
    "anio": 2023,
    "mes": 4
   },
   {
    "real": 12.3633,
-   "sintetico": 11.7713,
-   "brecha": 0.592,
+   "sintetico": 11.9872,
+   "brecha": 0.3761,
    "anio": 2023,
    "mes": 5
   },
   {
    "real": 12.1281,
-   "sintetico": 11.3404,
-   "brecha": 0.7877,
+   "sintetico": 11.3459,
+   "brecha": 0.7822,
    "anio": 2023,
    "mes": 6
   },
   {
    "real": 11.7883,
-   "sintetico": 11.1214,
-   "brecha": 0.6669,
+   "sintetico": 10.9285,
+   "brecha": 0.8598,
    "anio": 2023,
    "mes": 7
   },
   {
    "real": 11.4321,
-   "sintetico": 11.4369,
-   "brecha": -0.0048,
+   "sintetico": 11.0211,
+   "brecha": 0.411,
    "anio": 2023,
    "mes": 8
   },
   {
    "real": 10.9924,
-   "sintetico": 10.5413,
-   "brecha": 0.4511,
+   "sintetico": 9.9144,
+   "brecha": 1.078,
    "anio": 2023,
    "mes": 9
   },
   {
    "real": 10.4769,
-   "sintetico": 9.4771,
-   "brecha": 0.9998,
+   "sintetico": 9.3049,
+   "brecha": 1.172,
    "anio": 2023,
    "mes": 10
   },
   {
    "real": 10.1478,
-   "sintetico": 9.0977,
-   "brecha": 1.0501,
+   "sintetico": 8.9911,
+   "brecha": 1.1567,
    "anio": 2023,
    "mes": 11
   },
   {
    "real": 9.2725,
-   "sintetico": 8.6909,
-   "brecha": 0.5816,
+   "sintetico": 8.5952,
+   "brecha": 0.6773,
    "anio": 2023,
    "mes": 12
   },
   {
    "real": 8.3481,
-   "sintetico": 8.0,
-   "brecha": 0.3481,
+   "sintetico": 8.5564,
+   "brecha": -0.2083,
    "anio": 2024,
    "mes": 1
   },
   {
    "real": 7.7377,
-   "sintetico": 8.0536,
-   "brecha": -0.3159,
+   "sintetico": 8.335,
+   "brecha": -0.5973,
    "anio": 2024,
    "mes": 2
   },
   {
    "real": 7.3662,
-   "sintetico": 8.0678,
-   "brecha": -0.7016,
+   "sintetico": 8.0443,
+   "brecha": -0.6781,
    "anio": 2024,
    "mes": 3
   },
   {
    "real": 7.1666,
-   "sintetico": 7.7183,
-   "brecha": -0.5517,
+   "sintetico": 7.8201,
+   "brecha": -0.6535,
    "anio": 2024,
    "mes": 4
   },
   {
    "real": 7.1569,
-   "sintetico": 8.095,
-   "brecha": -0.9381,
+   "sintetico": 7.8942,
+   "brecha": -0.7373,
    "anio": 2024,
    "mes": 5
   },
   {
    "real": 7.1797,
-   "sintetico": 7.6938,
-   "brecha": -0.5141,
+   "sintetico": 7.2976,
+   "brecha": -0.1179,
    "anio": 2024,
    "mes": 6
   },
   {
    "real": 6.86,
-   "sintetico": 6.4816,
-   "brecha": 0.3784,
+   "sintetico": 6.8339,
+   "brecha": 0.0261,
    "anio": 2024,
    "mes": 7
   },
   {
    "real": 6.1181,
-   "sintetico": 5.6484,
-   "brecha": 0.4697,
+   "sintetico": 5.9186,
+   "brecha": 0.1995,
    "anio": 2024,
    "mes": 8
   },
   {
    "real": 5.8124,
-   "sintetico": 5.3859,
-   "brecha": 0.4265,
+   "sintetico": 5.5611,
+   "brecha": 0.2513,
    "anio": 2024,
    "mes": 9
   },
   {
    "real": 5.407,
-   "sintetico": 5.396,
-   "brecha": 0.011,
+   "sintetico": 5.5201,
+   "brecha": -0.1131,
    "anio": 2024,
    "mes": 10
   },
   {
    "real": 5.2009,
-   "sintetico": 5.4015,
-   "brecha": -0.2006,
+   "sintetico": 5.5035,
+   "brecha": -0.3026,
    "anio": 2024,
    "mes": 11
   },
   {
    "real": 5.2031,
-   "sintetico": 5.3722,
-   "brecha": -0.1691,
+   "sintetico": 5.3167,
+   "brecha": -0.1136,
    "anio": 2024,
    "mes": 12
   },
   {
    "real": 5.223,
-   "sintetico": 5.6146,
-   "brecha": -0.3916,
+   "sintetico": 5.4293,
+   "brecha": -0.2063,
    "anio": 2025,
    "mes": 1
   },
   {
    "real": 5.2753,
-   "sintetico": 5.5394,
-   "brecha": -0.2641,
+   "sintetico": 5.6771,
+   "brecha": -0.4018,
    "anio": 2025,
    "mes": 2
   },
   {
    "real": 5.0865,
-   "sintetico": 5.1791,
-   "brecha": -0.0926,
+   "sintetico": 4.9757,
+   "brecha": 0.1108,
    "anio": 2025,
    "mes": 3
   },
   {
    "real": 5.159,
-   "sintetico": 5.1159,
-   "brecha": 0.0431,
+   "sintetico": 5.0317,
+   "brecha": 0.1273,
    "anio": 2025,
    "mes": 4
   },
   {
    "real": 5.0521,
-   "sintetico": 5.055,
-   "brecha": -0.0029,
+   "sintetico": 5.0709,
+   "brecha": -0.0188,
    "anio": 2025,
    "mes": 5
   },
   {
    "real": 4.8201,
-   "sintetico": 5.0931,
-   "brecha": -0.273,
+   "sintetico": 5.1787,
+   "brecha": -0.3586,
    "anio": 2025,
    "mes": 6
   },
   {
    "real": 4.9005,
-   "sintetico": 5.163,
-   "brecha": -0.2625,
+   "sintetico": 5.2053,
+   "brecha": -0.3048,
    "anio": 2025,
    "mes": 7
   },
   {
    "real": 5.0956,
-   "sintetico": 5.1619,
-   "brecha": -0.0663,
+   "sintetico": 5.2648,
+   "brecha": -0.1692,
    "anio": 2025,
    "mes": 8
   },
   {
    "real": 5.1767,
-   "sintetico": 5.1957,
-   "brecha": -0.019,
+   "sintetico": 5.3302,
+   "brecha": -0.1535,
    "anio": 2025,
    "mes": 9
   },
   {
    "real": 5.5122,
-   "sintetico": 5.1537,
-   "brecha": 0.3585,
+   "sintetico": 5.0592,
+   "brecha": 0.453,
    "anio": 2025,
    "mes": 10
   },
   {
    "real": 5.3011,
-   "sintetico": 4.891,
-   "brecha": 0.4101,
+   "sintetico": 4.6545,
+   "brecha": 0.6466,
    "anio": 2025,
    "mes": 11
   },
   {
    "real": 5.0999,
-   "sintetico": 4.7945,
-   "brecha": 0.3054,
+   "sintetico": 4.6681,
+   "brecha": 0.4318,
    "anio": 2025,
    "mes": 12
   },
   {
    "real": 5.3536,
-   "sintetico": 4.5254,
-   "brecha": 0.8282,
+   "sintetico": 4.5472,
+   "brecha": 0.8064,
    "anio": 2026,
    "mes": 1
   },
   {
    "real": 5.29,
-   "sintetico": 4.3855,
-   "brecha": 0.9045,
+   "sintetico": 4.19,
+   "brecha": 1.1,
    "anio": 2026,
    "mes": 2
   },
   {
    "real": 5.5589,
-   "sintetico": 4.5019,
-   "brecha": 1.057,
+   "sintetico": 4.618,
+   "brecha": 0.9409,
    "anio": 2026,
    "mes": 3
   },
   {
    "real": 5.6813,
-   "sintetico": 5.1807,
-   "brecha": 0.5006,
+   "sintetico": 4.4972,
+   "brecha": 1.1841,
    "anio": 2026,
    "mes": 4
   },
   {
    "real": 5.8421,
-   "sintetico": 5.1672,
-   "brecha": 0.6749,
+   "sintetico": 4.5374,
+   "brecha": 1.3047,
    "anio": 2026,
    "mes": 5
   },
   {
    "real": 6.1437,
-   "sintetico": 5.0718,
-   "brecha": 1.0719,
+   "sintetico": 4.2769,
+   "brecha": 1.8668,
    "anio": 2026,
    "mes": 6
   },
   {
    "real": 6.0263,
-   "sintetico": 4.7242,
-   "brecha": 1.3021,
+   "sintetico": 4.2174,
+   "brecha": 1.8089,
    "anio": 2026,
    "mes": 7
   },
   {
    "real": 6.2417,
-   "sintetico": 4.768,
-   "brecha": 1.4737,
+   "sintetico": 4.4252,
+   "brecha": 1.8165,
    "anio": 2026,
    "mes": 8
   },
   {
    "real": 6.2898,
-   "sintetico": 4.761,
-   "brecha": 1.5288,
+   "sintetico": 4.5959,
+   "brecha": 1.6939,
    "anio": 2026,
    "mes": 9
+  },
+  {
+   "real": 6.3021,
+   "sintetico": 4.7739,
+   "brecha": 1.5282,
+   "anio": 2026,
+   "mes": 10
   }
  ],
- "rmspe_pre": 0.5171,
- "rmspe_post": 1.0894,
- "brecha_media_post": 1.038,
- "brecha_ultimo": 1.5288,
+ "rmspe_pre": 0.5882,
+ "rmspe_post": 1.453,
+ "brecha_media_post": 1.405,
+ "brecha_ultimo": 1.5282,
  "ultimo": {
   "anio": 2026,
-  "mes": 9
+  "mes": 10
  },
- "puesto": 7,
- "paises": 23,
- "p_placebo": 0.3043,
+ "puesto": 6,
+ "paises": 20,
+ "p_placebo": 0.3,
  "placebos": [
   {
    "pais": "PE",
    "nombre": "Perú",
-   "razon": 8.1556,
-   "brecha_media_post": 2.116,
+   "razon": 8.6285,
+   "brecha_media_post": 2.2421,
    "rmspe_pre": 0.2796
   },
   {
    "pais": "PH",
    "nombre": "Filipinas",
-   "razon": 7.0888,
-   "brecha_media_post": 2.6832,
-   "rmspe_pre": 0.4126
+   "razon": 7.348,
+   "brecha_media_post": 2.8013,
+   "rmspe_pre": 0.4127
   },
   {
-   "pais": "JP",
-   "nombre": "Japón",
-   "razon": 2.9841,
-   "brecha_media_post": -1.353,
-   "rmspe_pre": 0.4636
+   "pais": "MY",
+   "nombre": "Malasia",
+   "razon": 2.7243,
+   "brecha_media_post": -0.8069,
+   "rmspe_pre": 0.3632
   },
   {
    "pais": "SE",
    "nombre": "Suecia",
-   "razon": 2.6358,
-   "brecha_media_post": -2.8216,
+   "razon": 2.7203,
+   "brecha_media_post": -2.9163,
    "rmspe_pre": 1.1123
   },
   {
    "pais": "RO",
    "nombre": "Rumania",
-   "razon": 2.6033,
-   "brecha_media_post": 4.4871,
-   "rmspe_pre": 1.8354
-  },
-  {
-   "pais": "BR",
-   "nombre": "Brasil",
-   "razon": 2.1275,
-   "brecha_media_post": 1.4942,
-   "rmspe_pre": 0.7078
+   "razon": 2.4928,
+   "brecha_media_post": 4.2355,
+   "rmspe_pre": 1.8356
   },
   {
    "pais": "CO",
    "nombre": "Colombia",
-   "razon": 2.1069,
-   "brecha_media_post": 1.038,
-   "rmspe_pre": 0.5171
-  },
-  {
-   "pais": "ID",
-   "nombre": "Indonesia",
-   "razon": 2.056,
-   "brecha_media_post": 0.7599,
-   "rmspe_pre": 0.5292
+   "razon": 2.4701,
+   "brecha_media_post": 1.405,
+   "rmspe_pre": 0.5882
   },
   {
    "pais": "ZA",
    "nombre": "Sudáfrica",
-   "razon": 1.9054,
-   "brecha_media_post": 0.2955,
-   "rmspe_pre": 0.3329
+   "razon": 2.2249,
+   "brecha_media_post": 0.4025,
+   "rmspe_pre": 0.3331
+  },
+  {
+   "pais": "ID",
+   "nombre": "Indonesia",
+   "razon": 1.9936,
+   "brecha_media_post": 0.7529,
+   "rmspe_pre": 0.5292
   },
   {
    "pais": "GB",
    "nombre": "Reino Unido",
-   "razon": 1.8895,
-   "brecha_media_post": -0.7165,
-   "rmspe_pre": 0.4815
+   "razon": 1.8159,
+   "brecha_media_post": -0.7446,
+   "rmspe_pre": 0.5004
   },
   {
    "pais": "MX",
    "nombre": "México",
-   "razon": 1.8827,
-   "brecha_media_post": 0.0709,
-   "rmspe_pre": 0.3419
-  },
-  {
-   "pais": "MY",
-   "nombre": "Malasia",
-   "razon": 1.791,
-   "brecha_media_post": -0.3655,
-   "rmspe_pre": 0.3112
-  },
-  {
-   "pais": "NZ",
-   "nombre": "Nueva Zelanda",
-   "razon": 1.5562,
-   "brecha_media_post": 0.3813,
-   "rmspe_pre": 0.323
+   "razon": 1.8024,
+   "brecha_media_post": 0.0375,
+   "rmspe_pre": 0.342
   },
   {
    "pais": "CL",
    "nombre": "Chile",
-   "razon": 1.5024,
-   "brecha_media_post": -0.2843,
-   "rmspe_pre": 0.4707
-  },
-  {
-   "pais": "CA",
-   "nombre": "Canadá",
-   "razon": 1.3437,
-   "brecha_media_post": -0.1192,
-   "rmspe_pre": 0.2334
-  },
-  {
-   "pais": "IN",
-   "nombre": "India",
-   "razon": 0.9944,
-   "brecha_media_post": 0.959,
-   "rmspe_pre": 1.1165
-  },
-  {
-   "pais": "NO",
-   "nombre": "Noruega",
-   "razon": 0.9118,
-   "brecha_media_post": -0.0791,
-   "rmspe_pre": 0.4888
+   "razon": 1.5339,
+   "brecha_media_post": -0.285,
+   "rmspe_pre": 0.4729
   },
   {
    "pais": "TH",
    "nombre": "Tailandia",
-   "razon": 0.872,
-   "brecha_media_post": -0.2969,
+   "razon": 0.9121,
+   "brecha_media_post": -0.0696,
    "rmspe_pre": 1.6263
   },
   {
-   "pais": "KR",
-   "nombre": "Corea del Sur",
-   "razon": 0.7555,
-   "brecha_media_post": 0.063,
-   "rmspe_pre": 0.326
+   "pais": "CA",
+   "nombre": "Canadá",
+   "razon": 0.901,
+   "brecha_media_post": 0.0231,
+   "rmspe_pre": 0.2459
+  },
+  {
+   "pais": "NO",
+   "nombre": "Noruega",
+   "razon": 0.7833,
+   "brecha_media_post": -0.0683,
+   "rmspe_pre": 0.5273
+  },
+  {
+   "pais": "BR",
+   "nombre": "Brasil",
+   "razon": 0.7281,
+   "brecha_media_post": 0.7178,
+   "rmspe_pre": 1.1513
   },
   {
    "pais": "HU",
    "nombre": "Hungría",
-   "razon": 0.702,
-   "brecha_media_post": -2.3796,
-   "rmspe_pre": 3.518
+   "razon": 0.7034,
+   "brecha_media_post": -2.3936,
+   "rmspe_pre": 3.5181
+  },
+  {
+   "pais": "KR",
+   "nombre": "Corea del Sur",
+   "razon": 0.6234,
+   "brecha_media_post": -0.0578,
+   "rmspe_pre": 0.34
   },
   {
    "pais": "TR",
    "nombre": "Turquía",
-   "razon": 0.6142,
-   "brecha_media_post": 26.7189,
-   "rmspe_pre": 43.5253
+   "razon": 0.6094,
+   "brecha_media_post": 26.5043,
+   "rmspe_pre": 43.5275
   },
   {
    "pais": "PL",
    "nombre": "Polonia",
-   "razon": 0.5952,
-   "brecha_media_post": 0.2819,
-   "rmspe_pre": 0.8451
+   "razon": 0.5943,
+   "brecha_media_post": 0.2911,
+   "rmspe_pre": 0.8524
   },
   {
    "pais": "CZ",
    "nombre": "Chequia",
-   "razon": 0.256,
-   "brecha_media_post": -0.0111,
+   "razon": 0.2519,
+   "brecha_media_post": -0.0307,
    "rmspe_pre": 0.9783
   }
  ],
  "ajuste_desde_2021": {
-  "brecha_media_post": 1.865,
-  "rmspe_pre": 0.8805
+  "brecha_media_post": 1.3464,
+  "rmspe_pre": 1.0797
  }
 }
