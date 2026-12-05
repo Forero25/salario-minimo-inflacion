@@ -1,0 +1,99 @@
+"""Pruebas de los métodos con datos sintéticos: no necesitan la base DuckDB ni descargas.
+
+Cubren el control sintético, la inferencia por permutación del diseño entre ciudades, la extracción de texto
+de los boletines cuando el párrafo del mes no aparece y la limpieza de los JSON de resultados.
+"""
+import json
+import math
+
+import numpy as np
+import pandas as pd
+
+from analisis import ciudades
+from analisis.datos import limpio
+from analisis.sintetico import ajustar
+from analisis.texto import extraer, norm
+
+
+def _meses(desde: int, hasta: int) -> list[int]:
+    """Índices aaaamm consecutivos, como los que arma sintetico.matriz()."""
+    out, a, m = [], desde // 100, desde % 100
+    while a * 100 + m <= hasta:
+        out.append(a * 100 + m)
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+    return out
+
+
+def test_control_sintetico_recupera_los_pesos_y_la_brecha():
+    """El tratado es 0,6·A + 0,4·B antes de 2026 y se separa 2 puntos desde enero de 2026."""
+    rng = np.random.default_rng(1)
+    t = _meses(202301, 202606)
+    w = pd.DataFrame({p: rng.normal(5, 2, len(t)).cumsum() / 10 + 5 for p in ["A", "B", "C", "D"]}, index=t)
+    post = np.array([x > 202512 for x in t])
+    w["T"] = 0.6 * w.A + 0.4 * w.B + np.where(post, 2.0, 0.0)
+    r = ajustar(w, "T")
+    assert abs(r["pesos"]["A"] - 0.6) < 0.02 and abs(r["pesos"]["B"] - 0.4) < 0.02
+    assert abs(sum(r["pesos"].values()) - 1) < 1e-9 and min(r["pesos"].values()) >= 0
+    assert r["rmspe_pre"] < 0.01
+    assert abs(r["brecha_media_post"] - 2.0) < 0.05
+
+
+def test_control_sintetico_sin_efecto_no_inventa_brecha():
+    rng = np.random.default_rng(2)
+    t = _meses(202301, 202606)
+    w = pd.DataFrame({p: rng.normal(5, 2, len(t)).cumsum() / 10 + 5 for p in ["A", "B", "C"]}, index=t)
+    w["T"] = 0.5 * w.A + 0.5 * w.C
+    r = ajustar(w, "T")
+    assert abs(r["brecha_media_post"]) < 0.05
+
+
+def _panel(beta: float, semilla: int) -> pd.DataFrame:
+    rng = np.random.default_rng(semilla)
+    ciu = [f"c{i}" for i in range(24)]
+    expo = dict(zip(ciu, rng.uniform(0.1, 0.45, 24)))
+    filas = []
+    for a, real in zip(range(2017, 2027), [1, 0.5, 2.8, 2.2, 1.9, 4.4, 2.9, 2.8, 4.3, 17.9]):
+        choque = rng.normal(0, 1)
+        for c in ciu:
+            filas.append({"ciudad": c, "anio": a, "real": real, "en_minimo": expo[c],
+                          "var_t1": 1 + choque + 0.3 * expo[c] + beta * real * expo[c] + rng.normal(0, 0.25)})
+    return pd.DataFrame(filas)
+
+
+def test_permutacion_coincide_con_la_regresion_y_separa_efecto_de_ruido():
+    con = ciudades.inferencia_aleatoria(_panel(0.2, 0), reps=300)
+    sin = ciudades.inferencia_aleatoria(_panel(0.0, 0), reps=300)
+    assert con["p_dos_colas"] < 0.05
+    assert sin["p_dos_colas"] > 0.05
+    assert con["reps"] == 300
+
+
+def test_sin_cada_ciudad_acota_el_estimado_principal():
+    p = _panel(0.2, 4)
+    r = ciudades.sin_cada_ciudad(p)
+    b = ciudades.estimar(p)["beta"]
+    assert r["min"] <= b <= r["max"]
+
+
+def test_extraer_no_toma_el_parrafo_del_ano_corrido():
+    """Si el boletín solo trae el párrafo frente a diciembre del año anterior (año corrido), en marzo no se extrae nada."""
+    t = ("En lo corrido del año, en comparación con diciembre de 2025, la variación de las subclases que más aportaron "
+         "al índice total fueron: arriendo (9,99%). Fin.")
+    assert extraer(t, 2026, 3) == []
+
+
+def test_extraer_en_enero_compara_con_diciembre_del_ano_anterior():
+    t = ("En enero de 2026 en comparación con diciembre de 2025, la variación de las subclases que más aportaron al "
+         "índice total fueron: arriendo (0,70%) y electricidad (-1,20%). Fin.")
+    assert extraer(t, 2026, 1) == [("arriendo", 0.70), ("electricidad", -1.20)]
+
+
+def test_norm_quita_tildes_signos_y_espacios():
+    assert norm("  Educación   preescolar (básica) ") == "educacion preescolar basica"
+
+
+def test_limpio_deja_json_valido():
+    o = limpio({"a": np.int64(3), "b": np.float64(1.234567), "c": float("nan"), "d": np.bool_(True),
+                "e": [np.float32(math.inf)], 7: pd.Timestamp("2026-01-31")})
+    assert o == {"a": 3, "b": 1.2346, "c": None, "d": True, "e": [None], "7": "2026-01-31T00:00:00"}
+    json.dumps(o, allow_nan=False)
