@@ -48,7 +48,9 @@ Se excluye el arriendo imputado. Variantes: sin ponderar, sin alimentos ni regul
 
 ## 6. Control sintético
 
-Pesos no negativos que suman 1 sobre la inflación anual de 22 países para reproducir la de Colombia entre enero de 2023 y diciembre de 2025.
+Pesos no negativos que suman 1 sobre la inflación anual de los países donantes para reproducir la de Colombia entre enero de 2023 y diciembre de 2025.
+Los donantes son los países del BIS con la serie completa desde enero de 2021 hasta el último mes que tiene Colombia: 22 con datos hasta septiembre de 2026
+y 19 con datos hasta octubre (India, Japón y Nueva Zelanda aún no habían publicado). Por eso el puesto entre los placebos puede moverse de una corrida a otra.
 La brecha después de 2026 se compara con la de placebos: el mismo ejercicio tratando a cada país como el tratado; se ordena por la razón
 entre el error después y el error antes.
 

@@ -12,9 +12,9 @@ El salario mínimo de 2026 subió 23 %, casi 18 puntos por encima de la inflaci�
 Las cifras salen de `resultados/*.json`, que el pipeline recalcula cada mes cuando el DANE publica el IPC.
 
 - **Ciudades:** las ciudades con más asalariados en el mínimo tuvieron más inflación de enero a marzo en los años de aumento real grande. En 2026 eso se traduce en cerca de 0,9 puntos más entre la ciudad más expuesta (Armenia) y la menos expuesta (Florencia). El placebo (julio a septiembre) no muestra nada. Es evidencia moderada: descansa casi toda en 2026 y la inferencia por permutación da p ≈ 0,05.
-- **Productos:** el mismo diseño entre las 188 subclases del IPC, según la exposición del sector que las produce, no encuentra efecto. Los servicios intensivos en trabajo (servicio doméstico, restaurantes, peluquerías, administración de edificios) sí subieron más en 2026 que en años anteriores.
+- **Productos:** el mismo diseño entre las 187 subclases del IPC que quedan sin el arriendo imputado, según la exposición del sector que las produce, no encuentra efecto. Los servicios intensivos en trabajo (servicio doméstico, restaurantes, peluquerías, administración de edificios) sí subieron más en 2026 que en años anteriores.
 - **Texto:** en los 94 boletines técnicos del IPC desde 2019, los servicios intensivos en trabajo ganaron espacio entre las subclases que el DANE nombra como mayores aportes desde 2023, no solo en 2026. El DANE nunca menciona el salario mínimo: describe, no atribuye causas. La extracción coincide con los índices en 919 de 920 menciones.
-- **País:** la inflación de Colombia quedó alrededor de 1 punto por encima de su control sintético en 2026, pero esa desviación no es rara entre los placebos (puesto 7 de 23).
+- **País:** la inflación de Colombia quedó en promedio 1,4 puntos por encima de su control sintético de enero a octubre de 2026, pero esa desviación no es rara entre los placebos (puesto 6 de 20). Solo entran los países del BIS que ya publicaron el último mes que tiene Colombia, así que el número de placebos puede cambiar de una corrida a otra (con datos hasta septiembre eran 23 y Colombia quedaba 7.ª).
 
 ## Arquitectura
 
