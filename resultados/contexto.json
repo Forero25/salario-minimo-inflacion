@@ -719,15 +719,21 @@
    "mes": 10,
    "var_anual": 6.2994,
    "var_mensual": 0.1988
+  },
+  {
+   "anio": 2026,
+   "mes": 11,
+   "var_anual": 6.6109,
+   "var_mensual": 0.3657
   }
  ],
  "ultimo": {
   "anio": 2026,
-  "mes": 10,
-  "var_anual": 6.2994
+  "mes": 11,
+  "var_anual": 6.6109
  },
  "validacion": {
-  "meses": 94,
+  "meses": 95,
   "max_dif_abs": 0.0396,
   "subclases": 188
  }

@@ -117,6 +117,7 @@ Armenia,2026,7,0.18
 Armenia,2026,8,0.65
 Armenia,2026,9,0.24
 Armenia,2026,10,0.36
+Armenia,2026,11,0.48
 Barranquilla,2017,1,0.86
 Barranquilla,2017,2,0.58
 Barranquilla,2017,3,0.45
@@ -235,6 +236,7 @@ Barranquilla,2026,7,0.29
 Barranquilla,2026,8,0.56
 Barranquilla,2026,9,0.26
 Barranquilla,2026,10,0.18
+Barranquilla,2026,11,0.55
 Bogotá D.C.,2017,1,1.02
 Bogotá D.C.,2017,2,1.24
 Bogotá D.C.,2017,3,0.58
@@ -353,6 +355,7 @@ Bogotá D.C.,2026,7,0.15
 Bogotá D.C.,2026,8,0.34
 Bogotá D.C.,2026,9,0.37
 Bogotá D.C.,2026,10,0.12
+Bogotá D.C.,2026,11,0.5
 Bucaramanga,2017,1,0.97
 Bucaramanga,2017,2,0.75
 Bucaramanga,2017,3,0.23
@@ -471,6 +474,7 @@ Bucaramanga,2026,7,0.21
 Bucaramanga,2026,8,0.67
 Bucaramanga,2026,9,0.32
 Bucaramanga,2026,10,0.32
+Bucaramanga,2026,11,0.17
 Cali,2017,1,1.25
 Cali,2017,2,0.91
 Cali,2017,3,0.43
@@ -589,6 +593,7 @@ Cali,2026,7,0.05
 Cali,2026,8,0.34
 Cali,2026,9,0.41
 Cali,2026,10,0.29
+Cali,2026,11,0.12
 Cartagena,2017,1,1.35
 Cartagena,2017,2,0.57
 Cartagena,2017,3,0.37
@@ -707,6 +712,7 @@ Cartagena,2026,7,0.2
 Cartagena,2026,8,0.34
 Cartagena,2026,9,0.29
 Cartagena,2026,10,0.59
+Cartagena,2026,11,0.27
 Cúcuta,2017,1,0.92
 Cúcuta,2017,2,0.62
 Cúcuta,2017,3,0.18
@@ -825,6 +831,7 @@ Cúcuta,2026,7,0.3
 Cúcuta,2026,8,0.61
 Cúcuta,2026,9,0.5
 Cúcuta,2026,10,0.29
+Cúcuta,2026,11,0.2
 Florencia,2017,1,0.96
 Florencia,2017,2,0.97
 Florencia,2017,3,0.85
@@ -943,6 +950,7 @@ Florencia,2026,7,0.14
 Florencia,2026,8,0.28
 Florencia,2026,9,0.56
 Florencia,2026,10,0.52
+Florencia,2026,11,0.35
 Ibague,2017,1,0.93
 Ibague,2017,2,0.37
 Ibague,2017,3,0.59
@@ -1061,6 +1069,7 @@ Ibague,2026,7,-0.01
 Ibague,2026,8,0.42
 Ibague,2026,9,0.68
 Ibague,2026,10,0.12
+Ibague,2026,11,0.3
 Manizales,2017,1,1.83
 Manizales,2017,2,0.85
 Manizales,2017,3,0.44
@@ -1179,6 +1188,7 @@ Manizales,2026,7,0.11
 Manizales,2026,8,0.2
 Manizales,2026,9,0.28
 Manizales,2026,10,0.22
+Manizales,2026,11,0.4
 Medellín,2017,1,0.93
 Medellín,2017,2,1.22
 Medellín,2017,3,0.25
@@ -1297,6 +1307,7 @@ Medellín,2026,7,0.13
 Medellín,2026,8,0.32
 Medellín,2026,9,0.34
 Medellín,2026,10,0.22
+Medellín,2026,11,0.22
 Montería,2017,1,1.26
 Montería,2017,2,0.25
 Montería,2017,3,0.4
@@ -1415,6 +1426,7 @@ Montería,2026,7,0.17
 Montería,2026,8,0.42
 Montería,2026,9,0.39
 Montería,2026,10,0.46
+Montería,2026,11,0.45
 Neiva,2017,1,1.48
 Neiva,2017,2,0.71
 Neiva,2017,3,0.38
@@ -1533,6 +1545,7 @@ Neiva,2026,7,0.06
 Neiva,2026,8,0.49
 Neiva,2026,9,0.57
 Neiva,2026,10,0.06
+Neiva,2026,11,0.06
 Pasto,2017,1,0.79
 Pasto,2017,2,0.93
 Pasto,2017,3,0.44
@@ -1651,6 +1664,7 @@ Pasto,2026,7,0.31
 Pasto,2026,8,0.22
 Pasto,2026,9,0.49
 Pasto,2026,10,0.41
+Pasto,2026,11,0.1
 Pereira,2017,1,0.85
 Pereira,2017,2,1.21
 Pereira,2017,3,0.56
@@ -1769,6 +1783,7 @@ Pereira,2026,7,0.22
 Pereira,2026,8,0.37
 Pereira,2026,9,0.07
 Pereira,2026,10,0.13
+Pereira,2026,11,0.43
 Popayán,2017,1,1.13
 Popayán,2017,2,0.74
 Popayán,2017,3,0.48
@@ -1887,6 +1902,7 @@ Popayán,2026,7,0.34
 Popayán,2026,8,0.27
 Popayán,2026,9,0.18
 Popayán,2026,10,0.43
+Popayán,2026,11,0.28
 Quibdo,2017,1,1.17
 Quibdo,2017,2,0.17
 Quibdo,2017,3,0.83
@@ -2029,6 +2045,7 @@ Riohacha,2026,7,0.46
 Riohacha,2026,8,0.71
 Riohacha,2026,9,0.27
 Riohacha,2026,10,0.4
+Riohacha,2026,11,0.36
 San Andrés,2017,1,0.57
 San Andrés,2017,2,0.5
 San Andrés,2017,3,0.55
@@ -2171,6 +2188,7 @@ Santa Marta,2026,7,0.61
 Santa Marta,2026,8,0.7
 Santa Marta,2026,9,0.03
 Santa Marta,2026,10,0.25
+Santa Marta,2026,11,0.74
 Sincelejo,2017,1,0.87
 Sincelejo,2017,2,0.02
 Sincelejo,2017,3,0.39
@@ -2289,6 +2307,7 @@ Sincelejo,2026,7,0.45
 Sincelejo,2026,8,0.58
 Sincelejo,2026,9,0.45
 Sincelejo,2026,10,0.41
+Sincelejo,2026,11,0.48
 Tunja,2017,1,0.65
 Tunja,2017,2,0.81
 Tunja,2017,3,0.47
@@ -2407,6 +2426,7 @@ Tunja,2026,7,0.24
 Tunja,2026,8,0.54
 Tunja,2026,9,0.15
 Tunja,2026,10,0.2
+Tunja,2026,11,0.27
 Valledupar,2017,1,0.77
 Valledupar,2017,2,0.2
 Valledupar,2017,3,0.89
@@ -2525,6 +2545,7 @@ Valledupar,2026,7,0.34
 Valledupar,2026,8,0.53
 Valledupar,2026,9,0.52
 Valledupar,2026,10,-1.32
+Valledupar,2026,11,1.12
 Villavicencio,2017,1,0.8
 Villavicencio,2017,2,0.51
 Villavicencio,2017,3,0.24
@@ -2643,3 +2664,4 @@ Villavicencio,2026,7,-0.13
 Villavicencio,2026,8,0.43
 Villavicencio,2026,9,1.14
 Villavicencio,2026,10,0.33
+Villavicencio,2026,11,0.22
