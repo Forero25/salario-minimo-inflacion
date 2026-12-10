@@ -1,0 +1,106 @@
+"""Pruebas de los lectores de ingesta/preparar.py con archivos sintéticos que imitan los anexos del DANE,
+la serie del BIS y la tabla de Wikipedia (no se descarga nada)."""
+import json
+
+import pandas as pd
+import pytest
+
+from ingesta import preparar
+
+MESES = preparar.MESES
+
+
+@pytest.fixture
+def raw(tmp_path, monkeypatch):
+    monkeypatch.setattr(preparar, "RAW", tmp_path)
+    return tmp_path
+
+
+def _excel(ruta, filas):
+    pd.DataFrame(filas).to_excel(ruta, header=False, index=False)
+
+
+def test_subclases_lee_codigos_de_ocho_digitos_y_usa_el_ultimo_nombre(raw):
+    # Disposición del anexo real: título, año, fila "Código | Subclase | Ponderación | Índice" y fila de meses.
+    for anio, nombre, faltante in [(2024, "ARROZ", None), (2025, "Arroz", 3)]:
+        fila = ["01110101", nombre, 0.5] + [100 + m for m in range(12)]
+        if faltante is not None:
+            fila[3 + faltante] = "-"   # mes sin dato: se omite
+        _excel(raw / f"subclases_{anio}.xlsx", [
+            ["Ponderaciones por subclase e índices total IPC (Base Diciembre 2018=100)"] + [None] * 14,
+            [str(anio)] + [None] * 14,
+            ["Código", "Subclase", "Ponderación", "Índice"] + [None] * 11,
+            [None, None, None] + MESES, fila,
+            ["Fuente: DANE"] + [None] * 14])
+    s = preparar.subclases()
+    assert len(s) == 12 + 11
+    assert set(s.subclase) == {"Arroz"}
+    assert s.codigo.unique().tolist() == ["01110101"]  # el cero inicial se conserva
+    f = s[(s.anio == 2025) & (s.mes == 2)].iloc[0]
+    assert f.indice == 101 and f.ponderacion == 0.5
+    assert 4 not in s[s.anio == 2025].mes.tolist()
+
+
+def test_ipc_total_pasa_la_tabla_de_meses_por_anios_a_formato_largo(raw):
+    filas = [["Total, Índice de Precios al Consumidor (IPC)", None, None], ["Índices - Serie de empalme\n2003 - 2026", None, None],
+             ["Número Índice", None, None], ["Mes", 2024.0, 2025.0]]
+    filas += [[m, 140 + i, 150 + i if i < 10 else None] for i, m in enumerate(MESES)]
+    _excel(raw / "indices.xlsx", filas)
+    t = preparar.ipc_total()
+    assert len(t) == 12 + 10
+    assert t[(t.anio == 2025) & (t.mes == 10)].indice.iloc[0] == 159
+    assert set(t.anio) == {2024, 2025}
+
+
+def test_ciudades_toma_el_anio_del_titulo_y_salta_encabezados_y_notas(raw):
+    filas = [["Colombia, variación mensual del Indice de Precios al Consumidor"] + [None] * 12,
+             ["AÑO 2026, MES 1"] + [None] * 12,
+             ["Variaciones mensuales 2025"] + [None] * 12, ["Ciudad", "Mes"] + [None] * 11, [None] + MESES,
+             ["Bogotá D.C."] + [0.5] * 12, ["Medellín"] + [0.3] * 6 + [None] * 6,
+             ["Fuente: DANE, IPC"] + [None] * 12,
+             ["Variaciones mensuales 2026"] + [None] * 12, ["Ciudad", "Mes"] + [None] * 11, [None] + MESES,
+             ["Bogotá D.C."] + [1.1] + [None] * 11]
+    _excel(raw / "ciudades_mensual.xlsx", filas)
+    c = preparar.ciudades()
+    assert len(c) == 12 + 6 + 1
+    assert set(c.ciudad) == {"Bogotá D.C.", "Medellín"}
+    assert c[(c.anio == 2026)].var_mensual.tolist() == [1.1]
+
+
+def test_bis_solo_toma_la_variacion_anual(raw):
+    pd.DataFrame({"REF_AREA": ["CO", "CO", "PE"], "UNIT_MEASURE": [771, 628, 771],
+                  "TIME_PERIOD": ["2025-01", "2025-01", "2025-02"], "OBS_VALUE": [5.2, 140.0, 2.1]}).to_csv(raw / "bis_ipc.csv", index=False)
+    b = preparar.bis()
+    assert b.to_dict("records") == [{"pais": "CO", "anio": 2025, "mes": 1, "inflacion_anual": 5.2},
+                                    {"pais": "PE", "anio": 2025, "mes": 2, "inflacion_anual": 2.1}]
+
+
+def test_salario_minimo_lee_la_tabla_y_no_calcula_aumento_sobre_un_hueco(raw):
+    # Disposición de la tabla real: año en encabezado de fila, luego tasa de cambio, salario diario y mensual.
+    texto = """Introducción.
+== Tabla por año ==
+{| class="wikitable sortable"
+! width=20 | Año
+! width=110 | Tasa de cambio
+! width=70 | Salario diario ($)
+! width=80 | Salario mensual ($)
+|-
+! 2022
+| $3743 || $33333 || $1&nbsp;000&nbsp;000 || 10,07&nbsp;%<ref>{{Cita web|url=https://ejemplo.org|título=Decreto}}</ref> || 13,12&nbsp;%
+|-
+! 2023
+| $4810||  $38667|| $1&nbsp;160&nbsp;000 || 16&nbsp;% || 9,28&nbsp;%
+|-
+! 2025
+| $4121||  $46800|| $1&nbsp;423&nbsp;500 || 9,54&nbsp;%<ref name="d25" /> || 5,1&nbsp;%
+|-
+! 2026
+| $3800||  $58363|| $ {{esd|1|750|905}} || 23&nbsp;% || -
+|}
+== Véase también =="""
+    (raw / "wiki_salario_minimo.json").write_text(json.dumps({"parse": {"wikitext": texto}}))
+    s = preparar.salario_minimo().set_index("anio")
+    assert s.smmlv.to_dict() == {2022: 1000000, 2023: 1160000, 2025: 1423500, 2026: 1750905}
+    assert s.loc[2023, "aumento"] == pytest.approx(16.0)
+    assert pd.isna(s.loc[2025, "aumento"])  # falta 2024: no se compara contra 2023
+    assert s.loc[2026, "aumento"] == pytest.approx((1750905 / 1423500 - 1) * 100)
