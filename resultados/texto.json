@@ -1,10 +1,10 @@
 {
- "boletines": 94,
- "con_parrafo": 92,
- "menciones_extraidas": 920,
+ "boletines": 95,
+ "con_parrafo": 93,
+ "menciones_extraidas": 930,
  "validacion": {
-  "coinciden": 919,
-  "con_dato": 920,
+  "coinciden": 929,
+  "con_dato": 930,
   "tasa": 0.9989,
   "similitud_min": 0.2584,
   "similitud_mediana": 1.0
@@ -746,6 +746,14 @@
    "trabajo": 1,
    "primeras3_trabajo": 0,
    "pct_trabajo": 0.1
+  },
+  {
+   "anio": 2026,
+   "mes": 11,
+   "nombradas": 10,
+   "trabajo": 2,
+   "primeras3_trabajo": 1,
+   "pct_trabajo": 0.2
   }
  ],
  "ene_abr": {
@@ -817,7 +825,7 @@
   },
   {
    "anio": 2026,
-   "pct_trabajo": 0.1833
+   "pct_trabajo": 0.1857
   }
  ],
  "eneros": {
@@ -923,25 +931,25 @@
    "codigo": "11110100",
    "subclase": "Comidas En Establecimientos De Servicio A La Mesa Y Autoservicio,  Medios De Transporte, Maquinas Expendedoras, Puestos Moviles, Y Lugares De Esparcimiento; Se Incluyen Tambien Las  Contratadas Por Encargo, Para Llevar Y Por Servicio A Domicilio",
    "trabajo": true,
-   "meses": 79
+   "meses": 80
   },
   {
    "codigo": "04230100",
    "subclase": "Arriendo imputado",
    "trabajo": false,
-   "meses": 78
+   "meses": 79
   },
   {
    "codigo": "04130100",
    "subclase": "Arriendo efectivo",
    "trabajo": false,
-   "meses": 67
+   "meses": 68
   },
   {
    "codigo": "04510100",
    "subclase": "Electricidad",
    "trabajo": false,
-   "meses": 54
+   "meses": 55
   },
   {
    "codigo": "01160900",
@@ -959,13 +967,13 @@
    "codigo": "11110400",
    "subclase": "Comidas Preparadas Fuera Del Hogar Para Consumo Inmediato, En Establecimientos De Servicio A La Mesa Y Autoservicio,  Puestos Moviles, Lugares De Esparcimiento, Para Llevar Y Por Servicio A Domicilio",
    "trabajo": true,
-   "meses": 37
+   "meses": 38
   },
   {
    "codigo": "01170500",
    "subclase": "Papas",
    "trabajo": false,
-   "meses": 34
+   "meses": 35
   },
   {
    "codigo": "07110100",
@@ -1001,13 +1009,13 @@
    "codigo": "04520300",
    "subclase": "Gas",
    "trabajo": false,
-   "meses": 24
+   "meses": 25
   },
   {
    "codigo": "01170400",
    "subclase": "Plátanos",
    "trabajo": false,
-   "meses": 23
+   "meses": 24
   }
  ],
  "no_coinciden": [
