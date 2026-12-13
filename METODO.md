@@ -65,7 +65,8 @@ Medida: proporción de las subclases nombradas que son servicios cuyo costo prin
 
 ## 8. Reproducibilidad
 
-Python descarga y ordena, dbt modela en DuckDB con 18 pruebas y Python analiza con 12 pruebas (`pytest tests`). Diez no necesitan la base (usan datos
-simulados o texto de ejemplo) y dos revisan la coherencia de `resultados/*.json`. Entre ellas: el diseño por ciudades y su inferencia por permutación recuperan un efecto conocido y no inventan uno;
+Python descarga y ordena, dbt modela en DuckDB con 18 pruebas y Python analiza con 25 pruebas (`pytest tests`). Veintitrés no necesitan la base (usan datos
+simulados, texto de ejemplo o anexos de prueba) y dos revisan la coherencia de `resultados/*.json`. Entre ellas: el diseño por ciudades y su inferencia por permutación recuperan un efecto conocido y no inventan uno;
+el diseño entre productos recupera un beta conocido con y sin pesos, no lo inventa con efecto nulo y no confunde niveles por subclase o por año con la interacción;
 el control sintético recupera pesos conocidos (0,6 y 0,4) y una brecha de 2 puntos, y no encuentra brecha donde no la hay; la extracción
 del texto toma solo el párrafo que compara con el mes anterior; y los JSON de resultados salen sin NaN ni tipos de NumPy. Todo en Docker, en GitHub Actions cada mes. Resultados deterministas.
