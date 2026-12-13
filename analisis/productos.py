@@ -11,18 +11,32 @@ SERVICIOS = {"05620100": "Servicio doméstico", "11110100": "Comidas en establec
              "04440100": "Administración de la vivienda", "10110400": "Educación preescolar y básica primaria", "07371000": "Transporte urbano"}
 
 
-def panel() -> pd.DataFrame:
-    p = leer("select * from marts.panel_subclases where coalesce(marca, '') <> 'imputado' order by codigo, anio")
-    infl = inflacion_diciembre()
+def preparar(p: pd.DataFrame, infl: dict) -> pd.DataFrame:
+    """Agrega el aumento real del mínimo y la marca de núcleo a un panel de subclases por año.
+
+    real: aumento del salario mínimo del año menos la inflación de diciembre del año anterior.
+    nucleo: subclases sin marca (ni reguladas, ni indexadas, ni imputadas) y fuera de alimentos y bebidas
+    no alcohólicas (divisiones 01) y de bebidas alcohólicas y tabaco (02).
+    """
+    p = p.copy()
     p["real"] = p.aumento_sm - p.anio.map(lambda a: infl.get(a - 1))
     p["nucleo"] = p.marca.isna() & ~p.codigo.str[:2].isin(["01", "02"])
     return p
 
 
+def panel() -> pd.DataFrame:
+    p = leer("select * from marts.panel_subclases where coalesce(marca, '') <> 'imputado' order by codigo, anio")
+    return preparar(p, inflacion_diciembre())
+
+
 def estimar(d: pd.DataFrame, y="var_t1", e="en_minimo", pesos=True) -> dict:
+    """Efecto fijo por subclase y por año; beta es la respuesta de y a un punto de aumento real por cada unidad de exposición e.
+
+    Con pesos, mínimos cuadrados ponderados por la ponderación de la subclase en el IPC. Errores agrupados por subclase.
+    """
     d = d.dropna(subset=[y]).copy()
     d["x"] = d.real * d[e]
-    f = smf.wls(f"{y} ~ x + C(codigo) + C(anio)", d, weights=d.ponderacion if pesos else None) if pesos else smf.ols(f"{y} ~ x + C(codigo) + C(anio)", d)
+    f = smf.wls(f"{y} ~ x + C(codigo) + C(anio)", d, weights=d.ponderacion) if pesos else smf.ols(f"{y} ~ x + C(codigo) + C(anio)", d)
     m = f.fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(d["codigo"])[0]})
     ic = m.conf_int().loc["x"]
     return {"beta": m.params["x"], "ee": m.bse["x"], "p": m.pvalues["x"], "ic_bajo": ic[0], "ic_alto": ic[1], "subclases": int(d.codigo.nunique()), "n": int(m.nobs)}
