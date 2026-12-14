@@ -49,6 +49,9 @@ Se excluye el arriendo imputado. Variantes: sin ponderar, sin alimentos ni regul
 ## 6. Control sintético
 
 Pesos no negativos que suman 1 sobre la inflación anual de los países donantes para reproducir la de Colombia entre enero de 2023 y diciembre de 2025.
+Se resuelven con mínimos cuadrados no negativos (Lawson y Hanson) y una fila que obliga a sumar 1, y se pulen con la suma exacta sobre
+los donantes con peso. Hasta diciembre de 2026 se usaba SLSQP con gradiente numérico: en placebos muy por fuera del rango de los donantes
+(Turquía) se detenía en puntos distintos según la máquina, y dos corridas con los mismos datos diferían en el cuarto decimal.
 Los donantes son los países del BIS con la serie completa desde enero de 2021 hasta el último mes que tiene Colombia: 22 con datos hasta septiembre de 2026
 y 19 con datos hasta octubre (India, Japón y Nueva Zelanda aún no habían publicado). Por eso el puesto entre los placebos puede moverse de una corrida a otra.
 La brecha después de 2026 se compara con la de placebos: el mismo ejercicio tratando a cada país como el tratado; se ordena por la razón
@@ -65,8 +68,9 @@ Medida: proporción de las subclases nombradas que son servicios cuyo costo prin
 
 ## 8. Reproducibilidad
 
-Python descarga y ordena, dbt modela en DuckDB con 18 pruebas y Python analiza con 25 pruebas (`pytest tests`). Veintitrés no necesitan la base (usan datos
+Python descarga y ordena, dbt modela en DuckDB con 18 pruebas y Python analiza con 27 pruebas (`pytest tests`). Veinticinco no necesitan la base (usan datos
 simulados, texto de ejemplo o anexos de prueba) y dos revisan la coherencia de `resultados/*.json`. Entre ellas: el diseño por ciudades y su inferencia por permutación recuperan un efecto conocido y no inventan uno;
 el diseño entre productos recupera un beta conocido con y sin pesos, no lo inventa con efecto nulo y no confunde niveles por subclase o por año con la interacción;
-el control sintético recupera pesos conocidos (0,6 y 0,4) y una brecha de 2 puntos, y no encuentra brecha donde no la hay; la extracción
+el control sintético recupera pesos conocidos (0,6 y 0,4) y una brecha de 2 puntos, no encuentra brecha donde no la hay,
+cumple las condiciones de optimalidad y da la misma brecha si se reordenan los donantes o se agrega ruido de redondeo; la extracción
 del texto toma solo el párrafo que compara con el mes anterior; y los JSON de resultados salen sin NaN ni tipos de NumPy. Todo en Docker, en GitHub Actions cada mes. Resultados deterministas.

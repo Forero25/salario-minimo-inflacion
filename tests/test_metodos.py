@@ -11,7 +11,7 @@ import pandas as pd
 
 from analisis import ciudades
 from analisis.datos import limpio
-from analisis.sintetico import ajustar
+from analisis.sintetico import ajustar, pesos_simplex
 from analisis.texto import extraer, norm
 
 
@@ -45,6 +45,47 @@ def test_control_sintetico_sin_efecto_no_inventa_brecha():
     w["T"] = 0.5 * w.A + 0.5 * w.C
     r = ajustar(w, "T")
     assert abs(r["brecha_media_post"]) < 0.05
+
+
+def test_pesos_simplex_cumple_las_condiciones_de_optimalidad():
+    """Condiciones de Karush-Kuhn-Tucker: el gradiente es igual en todos los donantes con peso y no menor en los demás;
+    así se sabe que es el mínimo exacto y no un punto cercano."""
+    rng = np.random.default_rng(3)
+    X = rng.normal(5, 1, (36, 8))
+    y = 0.7 * X[:, 0] + 0.3 * X[:, 3] + rng.normal(0, 0.3, 36)
+    a = pesos_simplex(X, y)
+    assert min(a) >= 0 and abs(a.sum() - 1) < 1e-12
+    g = -2 * X.T @ (y - X @ a)
+    activos = a > 0
+    assert 1 < activos.sum() < len(a)
+    lam = g[activos].mean()
+    assert np.allclose(g[activos], lam, atol=1e-8 * np.abs(g).max())
+    assert (g[~activos] >= lam - 1e-8 * np.abs(g).max()).all()
+
+
+def test_control_sintetico_fuera_del_rango_es_estable():
+    """Un placebo muy por encima de todos los donantes (como Turquía) da la misma brecha aunque cambie el orden
+    de los donantes o haya ruido de redondeo de 1e-15, y su ajuste no es peor que el de SLSQP."""
+    from scipy.optimize import minimize
+    rng = np.random.default_rng(7)
+    t = _meses(202101, 202610)
+    base = pd.DataFrame(rng.normal(0, 1, (len(t), 25)).cumsum(0) / 3 + rng.uniform(1, 12, 25),
+                        index=t, columns=[f"d{i}" for i in range(25)])
+    base["T"] = 60 + rng.normal(0, 1, len(t)).cumsum() * 3
+    ref = ajustar(base, "T")
+    for k in range(10):
+        w = base.copy()
+        w.iloc[:, :25] = w.iloc[:, :25] * (1 + rng.normal(0, 1e-15, (len(t), 25)))
+        w = w[list(rng.permutation(w.columns))]
+        r = ajustar(w, "T")
+        assert abs(r["brecha_media_post"] - ref["brecha_media_post"]) < 1e-9
+    pre = base.loc[202301:202512]
+    X, y = pre.drop(columns="T").to_numpy(), pre["T"].to_numpy()
+    n = X.shape[1]
+    s = minimize(lambda a: ((y - X @ a) ** 2).mean(), np.ones(n) / n, bounds=[(0, 1)] * n,
+                 constraints={"type": "eq", "fun": lambda a: a.sum() - 1}, method="SLSQP", options={"maxiter": 500, "ftol": 1e-12})
+    viejo = np.clip(s.x, 0, None) / np.clip(s.x, 0, None).sum()   # como lo normalizaba la versión anterior
+    assert ref["rmspe_pre"] ** 2 <= ((y - X @ viejo) ** 2).mean()
 
 
 def _panel(beta: float, semilla: int) -> pd.DataFrame:
