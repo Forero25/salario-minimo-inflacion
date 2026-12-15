@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements-pipeline.txt
 COPY ingesta ingesta
 COPY dbt dbt
 COPY analisis analisis
+COPY geih geih
 COPY tests tests
 COPY entradas entradas
 COPY correr.sh .
