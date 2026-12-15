@@ -12,7 +12,7 @@ import pandas as pd
 from analisis import ciudades
 from analisis.datos import limpio
 from analisis.sintetico import ajustar, pesos_simplex
-from analisis.texto import extraer, norm
+from analisis.texto import comparar_ene_abr, extraer, norm
 
 
 def _meses(desde: int, hasta: int) -> list[int]:
@@ -138,3 +138,12 @@ def test_limpio_deja_json_valido():
                 "e": [np.float32(math.inf)], 7: pd.Timestamp("2026-01-31")})
     assert o == {"a": 3, "b": 1.2346, "c": None, "d": True, "e": [None], "7": "2026-01-31T00:00:00"}
     json.dumps(o, allow_nan=False)
+
+
+def test_ene_abr_no_mezcla_el_anio_siguiente_con_los_previos():
+    """Con el boletín de enero de 2027 en el corpus, el grupo 2019-2025 sigue siendo solo 2019-2025."""
+    filas = [(a, m, 0.1) for a in range(2019, 2026) for m in range(1, 13)]
+    filas += [(2026, m, 0.3) for m in range(1, 13)] + [(2027, 1, 0.9)]
+    por_mes = pd.DataFrame(filas, columns=["anio", "mes", "pct_trabajo"])
+    c = comparar_ene_abr(por_mes)
+    assert set(c) == {"2026", "2019_2025"} and math.isclose(c["2026"], 0.3) and math.isclose(c["2019_2025"], 0.1)
