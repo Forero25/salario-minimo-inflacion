@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["ingesta/**", "dbt/**", "analisis/**", "tests/**", "entradas/**", "Dockerfile", "correr.sh", "requirements-pipeline.txt"]
+    paths: ["ingesta/**", "dbt/**", "analisis/**", "geih/**", "tests/**", "entradas/**", "Dockerfile", "correr.sh", "requirements-pipeline.txt"]
 permissions: { contents: write }
 concurrency: { group: analisis, cancel-in-progress: false }
 jobs:
