@@ -86,6 +86,17 @@ def asociar(c: pd.DataFrame) -> pd.DataFrame:
     return x.sort_values(["anio", "mes", "puesto"])
 
 
+def comparar_ene_abr(por_mes: pd.DataFrame, evento: int = 2026, previos=(2019, 2025)) -> dict:
+    """Peso de los servicios intensivos en trabajo entre enero y abril: el año del aumento frente a los años previos.
+
+    Los grupos se nombran por año. Antes se partía en «2026» y «todo lo demás», y desde el boletín de enero de 2027
+    ese mes habría entrado al grupo rotulado 2019-2025."""
+    ene_abr = por_mes[por_mes.mes <= 4]
+    previo = ene_abr[ene_abr.anio.between(*previos)]
+    return {str(evento): float(ene_abr[ene_abr.anio == evento].pct_trabajo.mean()),
+            f"{previos[0]}_{previos[1]}": float(previo.pct_trabajo.mean())}
+
+
 def correr() -> dict:
     c = corpus()
     meta = c[c.puesto == 0]
@@ -94,7 +105,6 @@ def correr() -> dict:
                                             primeras3_trabajo=("trabajo", lambda s: s.head(3).sum())).reset_index()
     por_mes["pct_trabajo"] = por_mes.trabajo / por_mes.nombradas
     ene_abr = por_mes[por_mes.mes <= 4]
-    comp = ene_abr.groupby(ene_abr.anio == 2026).pct_trabajo.mean()
     resto = por_mes[por_mes.mes > 4]
     # qué subclases nombra el DANE en enero de cada año
     eneros = x[x.mes == 1].groupby("anio").apply(lambda d: [n for n in d.subclase.head(10)], include_groups=False).to_dict()
@@ -107,7 +117,7 @@ def correr() -> dict:
                        "similitud_mediana": float(x.similitud.median())},
         "menciones_salario_minimo": int(meta.menciones_salario_minimo.sum()),
         "por_mes": registros(por_mes),
-        "ene_abr": {"2026": float(comp.get(True, np.nan)), "2019_2025": float(comp.get(False, np.nan))},
+        "ene_abr": comparar_ene_abr(por_mes),
         "ene_abr_por_anio": registros(ene_abr.groupby("anio").pct_trabajo.mean().reset_index()),
         "resto_del_anio": registros(resto.groupby("anio").pct_trabajo.mean().reset_index()),
         "eneros": {str(k): v for k, v in eneros.items()},
