@@ -153,6 +153,13 @@
    "aumento": 23.0,
    "inflacion_previa": 5.1008,
    "real": 17.8992
+  },
+  {
+   "anio": 2027,
+   "smmlv": 1927746,
+   "aumento": 10.1,
+   "inflacion_previa": null,
+   "real": null
   }
  ],
  "inflacion_mensual": [
