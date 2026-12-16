@@ -95,6 +95,8 @@ def bis() -> None:
             print("ok BIS", c)
         else:
             print("falta BIS", c)
+    if not filas:
+        raise SystemExit("el BIS no devolvió ningún país")
     cab = filas[0].splitlines()[0]
     with open(RAW / "bis_ipc.csv", "w") as f:
         f.write(cab + "\n" + "\n".join("\n".join(x.splitlines()[1:]) for x in filas) + "\n")
@@ -103,6 +105,8 @@ def bis() -> None:
 def wikipedia() -> None:
     q = urllib.parse.urlencode({"action": "parse", "page": "Salario mínimo en Colombia", "prop": "wikitext", "format": "json", "formatversion": 2, "redirects": 1})
     b = bajar(f"https://es.wikipedia.org/w/api.php?{q}")
+    if not b:
+        raise SystemExit("no se pudo bajar la tabla del salario mínimo de Wikipedia")
     (RAW / "wiki_salario_minimo.json").write_bytes(b)
     print("ok wikipedia", len(json.loads(b)["parse"]["wikitext"]))
 
