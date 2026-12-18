@@ -1,0 +1,26 @@
+name: App
+# Abre la app de Shiny con los resultados publicados, recorre cada pestaña en un navegador sin pantalla y falla si
+# alguna salida muestra un error o una gráfica no se dibuja. La app se despliega desde main y lee resultados/ y
+# publicado/, que reescribe el flujo «analisis»; su push lo hace el token de Actions y no dispara otros flujos, por eso
+# también corre al terminar ese flujo.
+on:
+  push:
+    branches: [main]
+    paths: ["app.py", "requirements.txt", "resultados/**", "publicado/**", "tests/humo_app.py", ".github/workflows/app.yml"]
+  workflow_run:
+    workflows: ["analisis"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  humo:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt playwright && python -m playwright install --with-deps chromium
+      - run: python tests/humo_app.py

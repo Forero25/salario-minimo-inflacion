@@ -29,6 +29,8 @@ GEIH 2025 (microdatos, en el computador del autor) ──> geih/exposicion.py �
 
 Todo corre en Docker (`Dockerfile`, `correr.sh`) en GitHub Actions el 12 de cada mes.
 
+La app: `pip install -r requirements.txt && shiny run app.py`. `python tests/humo_app.py` la abre en un navegador sin pantalla, recorre sus pestañas y falla si alguna muestra un error o deja una gráfica sin dibujar; el flujo «App» lo repite cuando cambian la app o los resultados que lee.
+
 ## Lo que no hace
 
 - No mide el efecto del mínimo sobre el nivel general de precios: los efectos de año absorben todo lo que le pasa al país entero. Mide si los precios subieron **más** donde el mínimo pesa más.
