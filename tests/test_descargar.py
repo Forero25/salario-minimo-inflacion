@@ -92,7 +92,7 @@ def test_bis_une_los_paises_con_un_solo_encabezado_y_preparar_lo_lee(monkeypatch
     monkeypatch.setattr(descargar, "PAISES_BIS", ["CO", "CL", "PE"])
     monkeypatch.setattr(descargar, "bajar", lambda url: next((v.encode() for k, v in csv.items() if f"M.{k}.771" in url), None))
     descargar.bis()
-    lineas = (tmp_path / "bis_ipc.csv").read_text().splitlines()
+    lineas = (tmp_path / "bis_ipc.csv").read_text(encoding="utf-8").splitlines()
     assert lineas.count(cab) == 1 and len(lineas) == 4
     monkeypatch.setattr(preparar, "RAW", tmp_path)
     b = preparar.bis()

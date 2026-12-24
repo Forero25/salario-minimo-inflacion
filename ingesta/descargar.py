@@ -98,7 +98,7 @@ def bis() -> None:
     if not filas:
         raise SystemExit("el BIS no devolvió ningún país")
     cab = filas[0].splitlines()[0]
-    with open(RAW / "bis_ipc.csv", "w") as f:
+    with open(RAW / "bis_ipc.csv", "w", encoding="utf-8") as f:
         f.write(cab + "\n" + "\n".join("\n".join(x.splitlines()[1:]) for x in filas) + "\n")
 
 
@@ -115,7 +115,7 @@ def main() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     a, m = ultimo_publicado()
     print("último mes publicado:", a, m)
-    (RAW / "ultimo_mes.txt").write_text(f"{a}-{m:02d}\n")
+    (RAW / "ultimo_mes.txt").write_text(f"{a}-{m:02d}\n", encoding="utf-8")
     anexos_actuales(a, m)
     subclases(a, m)
     bis()

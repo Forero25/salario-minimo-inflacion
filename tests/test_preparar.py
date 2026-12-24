@@ -98,7 +98,7 @@ def test_salario_minimo_lee_la_tabla_y_no_calcula_aumento_sobre_un_hueco(raw):
 | $3800||  $58363|| $ {{esd|1|750|905}} || 23&nbsp;% || -
 |}
 == Véase también =="""
-    (raw / "wiki_salario_minimo.json").write_text(json.dumps({"parse": {"wikitext": texto}}))
+    (raw / "wiki_salario_minimo.json").write_text(json.dumps({"parse": {"wikitext": texto}}, ensure_ascii=False), encoding="utf-8")
     s = preparar.salario_minimo().set_index("anio")
     assert s.smmlv.to_dict() == {2022: 1000000, 2023: 1160000, 2025: 1423500, 2026: 1750905}
     assert s.loc[2023, "aumento"] == pytest.approx(16.0)

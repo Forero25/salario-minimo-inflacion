@@ -29,15 +29,15 @@ def test_el_diseno_recupera_un_efecto_conocido_y_no_inventa_uno():
 
 
 def test_validacion_laspeyres():
-    c = json.loads((RES / "contexto.json").read_text())
+    c = json.loads((RES / "contexto.json").read_text(encoding="utf-8"))
     assert c["validacion"]["max_dif_abs"] < 0.1 and c["validacion"]["subclases"] == 188
 
 
 def test_resultados_coherentes():
-    c = json.loads((RES / "ciudades.json").read_text())
+    c = json.loads((RES / "ciudades.json").read_text(encoding="utf-8"))
     assert c["principal"]["ciudades"] == 24
     assert c["placebo_t3"]["p"] > 0.05  # el placebo no debe mostrar efecto
-    s = json.loads((RES / "sintetico.json").read_text())
+    s = json.loads((RES / "sintetico.json").read_text(encoding="utf-8"))
     assert abs(sum(p["peso"] for p in s["pesos"]) - 1) < 0.05
 
 

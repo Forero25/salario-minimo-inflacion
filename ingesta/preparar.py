@@ -71,7 +71,7 @@ def bis() -> pd.DataFrame:
 
 def salario_minimo() -> pd.DataFrame:
     """Tabla 'Salario mínimo en Colombia por año' de Wikipedia: se toma solo el salario mensual en pesos."""
-    w = json.loads((RAW / "wiki_salario_minimo.json").read_text())["parse"]["wikitext"]
+    w = json.loads((RAW / "wiki_salario_minimo.json").read_bytes())["parse"]["wikitext"]
     t = w[w.find("== Tabla por año =="):]
     t = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S)
     t = re.sub(r"\{\{esd\|?([^}]*)\}\}", lambda m: m.group(1).replace("|", ""), t)
