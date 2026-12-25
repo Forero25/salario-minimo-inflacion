@@ -90,7 +90,7 @@ def test_bis_une_los_paises_con_un_solo_encabezado_y_preparar_lo_lee(monkeypatch
     cab = "FREQ,REF_AREA,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE"
     csv = {"CO": f"{cab}\r\nM,CO,771,2025-01,5.2\r\nM,CO,771,2025-02,5.3\r\n", "PE": f"{cab}\nM,PE,771,2025-01,2.1\n"}
     monkeypatch.setattr(descargar, "PAISES_BIS", ["CO", "CL", "PE"])
-    monkeypatch.setattr(descargar, "bajar", lambda url: next((v.encode() for k, v in csv.items() if f"M.{k}.771" in url), None))
+    monkeypatch.setattr(descargar, "pedir", lambda url: next(((v.encode(), "") for k, v in csv.items() if f"M.{k}.771" in url), (None, "HTTP 404")))
     descargar.bis()
     lineas = (tmp_path / "bis_ipc.csv").read_text(encoding="utf-8").splitlines()
     assert lineas.count(cab) == 1 and len(lineas) == 4
@@ -101,6 +101,7 @@ def test_bis_une_los_paises_con_un_solo_encabezado_y_preparar_lo_lee(monkeypatch
 
 def test_bis_y_wikipedia_se_detienen_con_mensaje_si_la_fuente_no_responde(monkeypatch):
     monkeypatch.setattr(descargar, "bajar", lambda url: None)
+    monkeypatch.setattr(descargar, "pedir", lambda url: (None, "HTTP 503"))
     with pytest.raises(SystemExit, match="BIS"):
         descargar.bis()
     with pytest.raises(SystemExit, match="Wikipedia"):
@@ -112,3 +113,22 @@ def test_wikipedia_guarda_el_texto_de_la_pagina(monkeypatch, tmp_path):
     monkeypatch.setattr(descargar, "bajar", lambda url: cuerpo if "Salario+m%C3%ADnimo+en+Colombia" in url else None)
     descargar.wikipedia()
     assert json.loads((tmp_path / "wiki_salario_minimo.json").read_bytes())["parse"]["wikitext"] == "== Tabla por año =="
+
+
+def test_pedir_dice_por_que_fallo(monkeypatch):
+    casos = [([_error_http(404)], "HTTP 404"), ([_error_http(503)] * 3, "HTTP 503"),
+             ([TimeoutError("timed out")] * 3, "TimeoutError: timed out"),
+             ([_Respuesta(b"<html>mantenimiento</html>")], "página HTML")]
+    for respuestas, motivo in casos:
+        monkeypatch.setattr(descargar.urllib.request, "urlopen", _urlopen(list(respuestas), []))
+        contenido, dicho = descargar.pedir("https://x/a.csv")
+        assert contenido is None and motivo in dicho
+
+
+def test_bis_sin_ningun_pais_resume_los_motivos(monkeypatch, capsys):
+    monkeypatch.setattr(descargar, "PAISES_BIS", ["CO", "CL", "PE"])
+    motivos = {"CO": "HTTP 404", "CL": "HTTP 404", "PE": "TimeoutError: timed out"}
+    monkeypatch.setattr(descargar, "pedir", lambda url: (None, next(m for k, m in motivos.items() if f"M.{k}.771" in url)))
+    with pytest.raises(SystemExit, match=r"HTTP 404: 2 países; TimeoutError: timed out: 1 país"):
+        descargar.bis()
+    assert "falta BIS CO (HTTP 404)" in capsys.readouterr().out

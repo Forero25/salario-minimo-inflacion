@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -21,21 +22,33 @@ MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "
 PAISES_BIS = ["CO", "CL", "PE", "MX", "BR", "UY", "PY", "CR", "DO", "GT", "HN", "ZA", "IN", "ID", "PH", "TH", "MY", "TR", "PL", "HU", "CZ", "RO", "KR", "IL", "AU", "NZ", "CA", "NO", "SE", "GB", "US", "JP"]
 
 
-def bajar(url: str, intentos: int = 3) -> bytes | None:
+def pedir(url: str, intentos: int = 3) -> tuple[bytes | None, str]:
+    """(contenido, motivo): el contenido si llegó un archivo; si no, None y el motivo del último intento.
+
+    Un 404 no se reintenta (las rutas del DANE se prueban por candidatos); un error del servidor o de red, sí. El
+    motivo existe para el registro de Actions: el 24 y el 25-dic-2026 el BIS no devolvió ningún país y el registro
+    solo decía «falta BIS», sin saber si era un 404, un 5xx, un tiempo de espera o una página HTML.
+    """
+    motivo = "sin intentos"
     for i in range(intentos):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
                 b = r.read()
                 if r.status == 200 and not b[:15].lower().startswith((b"<!doctype", b"<html")):
-                    return b
-                return None
+                    return b, ""
+                return None, f"HTTP {r.status}" if r.status != 200 else "página HTML en vez de datos"
         except urllib.error.HTTPError as e:
+            motivo = f"HTTP {e.code}"
             if e.code == 404:
-                return None
-        except Exception:
-            pass
+                return None, motivo
+        except Exception as e:  # noqa: BLE001
+            motivo = f"{type(e).__name__}: {e}"
         time.sleep(3 * (i + 1))
-    return None
+    return None, motivo
+
+
+def bajar(url: str, intentos: int = 3) -> bytes | None:
+    return pedir(url, intentos)[0]
 
 
 def subclases(anio_actual: int, mes_actual: int) -> None:
@@ -87,16 +100,19 @@ def ultimo_publicado() -> tuple[int, int]:
 
 
 def bis() -> None:
-    filas = []
+    filas, motivos = [], {}
     for c in PAISES_BIS:
-        b = bajar(f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.{c}.771?format=csv")
+        b, motivo = pedir(f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.{c}.771?format=csv")
         if b:
-            filas.append(b.decode())
-            print("ok BIS", c)
+            filas.append(b.decode("utf-8"))
+            print("ok BIS", c, flush=True)
         else:
-            print("falta BIS", c)
+            motivos[c] = motivo
+            print("falta BIS", c, f"({motivo})", flush=True)
     if not filas:
-        raise SystemExit("el BIS no devolvió ningún país")
+        cuenta = {m: sum(v == m for v in motivos.values()) for m in dict.fromkeys(motivos.values())}
+        resumen = "; ".join(f"{m}: {n} {'país' if n == 1 else 'países'}" for m, n in cuenta.items())
+        raise SystemExit(f"el BIS no devolvió ningún país ({resumen})")
     cab = filas[0].splitlines()[0]
     with open(RAW / "bis_ipc.csv", "w", encoding="utf-8") as f:
         f.write(cab + "\n" + "\n".join("\n".join(x.splitlines()[1:]) for x in filas) + "\n")
