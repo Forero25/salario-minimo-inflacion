@@ -69,7 +69,7 @@ def recorrer(pagina):
 
 
 def main():
-    registro = open(RAIZ / "app_humo.log", "w")
+    registro = open(RAIZ / "app_humo.log", "w", encoding="utf-8")
     proceso = subprocess.Popen([PYTHON_APP, "-m", "shiny", "run", "app.py", "--port", str(PUERTO)],
                                cwd=RAIZ, stdout=registro, stderr=subprocess.STDOUT)
     try:
@@ -85,7 +85,7 @@ def main():
         proceso.terminate()
         proceso.wait(timeout=30)
         registro.close()
-    log = (RAIZ / "app_humo.log").read_text()
+    log = (RAIZ / "app_humo.log").read_text(encoding="utf-8", errors="replace")
     fallas = []
     for nombre, errores, dibujadas, esperadas in pestañas:
         print(f"{nombre}: {dibujadas} de {esperadas} gráficas, {len(errores)} errores")
