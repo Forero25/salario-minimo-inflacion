@@ -1,10 +1,10 @@
 {
  "principal": {
-  "beta": 0.1655,
-  "ee": 0.0737,
-  "p": 0.0248,
-  "ic_bajo": 0.021,
-  "ic_alto": 0.31,
+  "beta": 0.0044,
+  "ee": 0.0034,
+  "p": 0.1977,
+  "ic_bajo": -0.0023,
+  "ic_alto": 0.0111,
   "n": 224,
   "ciudades": 24,
   "anios": [
@@ -13,11 +13,11 @@
   ]
  },
  "placebo_t3": {
-  "beta": -0.0483,
-  "ee": 0.054,
-  "p": 0.3714,
-  "ic_bajo": -0.1542,
-  "ic_alto": 0.0576,
+  "beta": -0.0057,
+  "ee": 0.0044,
+  "p": 0.1956,
+  "ic_bajo": -0.0143,
+  "ic_alto": 0.0029,
   "n": 224,
   "ciudades": 24,
   "anios": [
@@ -26,11 +26,11 @@
   ]
  },
  "solo_enero": {
-  "beta": 0.052,
-  "ee": 0.0394,
-  "p": 0.1872,
-  "ic_bajo": -0.0252,
-  "ic_alto": 0.1292,
+  "beta": 0.002,
+  "ee": 0.0024,
+  "p": 0.388,
+  "ic_bajo": -0.0026,
+  "ic_alto": 0.0066,
   "n": 224,
   "ciudades": 24,
   "anios": [
@@ -39,11 +39,11 @@
   ]
  },
  "nominal": {
-  "beta": 0.1161,
-  "ee": 0.0719,
-  "p": 0.1063,
-  "ic_bajo": -0.0248,
-  "ic_alto": 0.2569,
+  "beta": 0.0043,
+  "ee": 0.0034,
+  "p": 0.2026,
+  "ic_bajo": -0.0023,
+  "ic_alto": 0.011,
   "n": 224,
   "ciudades": 24,
   "anios": [
@@ -53,11 +53,11 @@
  },
  "otras_exposiciones": {
   "en_minimo": {
-   "beta": 0.1655,
-   "ee": 0.0737,
-   "p": 0.0248,
-   "ic_bajo": 0.021,
-   "ic_alto": 0.31,
+   "beta": 0.0044,
+   "ee": 0.0034,
+   "p": 0.1977,
+   "ic_bajo": -0.0023,
+   "ic_alto": 0.0111,
    "n": 224,
    "ciudades": 24,
    "anios": [
@@ -66,11 +66,11 @@
    ]
   },
   "hasta_15": {
-   "beta": 0.1815,
-   "ee": 0.0551,
-   "p": 0.001,
-   "ic_bajo": 0.0735,
-   "ic_alto": 0.2896,
+   "beta": 0.0029,
+   "ee": 0.004,
+   "p": 0.4746,
+   "ic_bajo": -0.005,
+   "ic_alto": 0.0108,
    "n": 224,
    "ciudades": 24,
    "anios": [
@@ -79,11 +79,11 @@
    ]
   },
   "en_minimo_cotizantes": {
-   "beta": 0.1506,
-   "ee": 0.0727,
-   "p": 0.0382,
-   "ic_bajo": 0.0082,
-   "ic_alto": 0.2931,
+   "beta": 0.003,
+   "ee": 0.0033,
+   "p": 0.3639,
+   "ic_bajo": -0.0035,
+   "ic_alto": 0.0095,
    "n": 224,
    "ciudades": 24,
    "anios": [
@@ -93,11 +93,11 @@
   }
  },
  "sin_2026": {
-  "beta": 0.1081,
-  "ee": 0.4035,
-  "p": 0.7888,
-  "ic_bajo": -0.6828,
-  "ic_alto": 0.899,
+  "beta": 0.0003,
+  "ee": 0.0046,
+  "p": 0.949,
+  "ic_bajo": -0.0086,
+  "ic_alto": 0.0092,
   "n": 202,
   "ciudades": 24,
   "anios": [
@@ -106,13 +106,13 @@
   ]
  },
  "inferencia_aleatoria": {
-  "beta": 0.1655,
-  "p_dos_colas": 0.052,
+  "beta": 0.0044,
+  "p_dos_colas": 0.394,
   "reps": 2000
  },
  "sin_cada_ciudad": {
-  "min": 0.1318,
-  "max": 0.2119
+  "min": 0.0034,
+  "max": 0.0066
  },
  "mes_a_mes_2026": [
   {
@@ -425,13 +425,13 @@
    "n_muestra": 5216
   }
  ],
- "real_2026": 17.8992,
+ "real_2026": 150.4548,
  "brecha_2026": {
   "alta": 0.4129,
   "baja": 0.1021,
   "ciudad_alta": "Armenia",
   "ciudad_baja": "Florencia",
-  "extra_t1": 0.9202
+  "extra_t1": 0.2053
  },
  "ciudades_2026": [
   {
@@ -448,7 +448,7 @@
    "en_minimo": 0.1615,
    "t1_previo": 2.6951,
    "exceso": -0.8238,
-   "predicho_extra": 0.1758
+   "predicho_extra": 0.0392
   },
   {
    "ciudad": "Popayán",
@@ -456,7 +456,7 @@
    "en_minimo": 0.1885,
    "t1_previo": 3.4203,
    "exceso": -0.3905,
-   "predicho_extra": 0.2558
+   "predicho_extra": 0.0571
   },
   {
    "ciudad": "Riohacha",
@@ -464,7 +464,7 @@
    "en_minimo": 0.2064,
    "t1_previo": 2.9341,
    "exceso": -1.2257,
-   "predicho_extra": 0.3088
+   "predicho_extra": 0.0689
   },
   {
    "ciudad": "Barranquilla",
@@ -472,7 +472,7 @@
    "en_minimo": 0.2151,
    "t1_previo": 3.3076,
    "exceso": -0.6581,
-   "predicho_extra": 0.3344
+   "predicho_extra": 0.0746
   },
   {
    "ciudad": "Bogotá D.C.",
@@ -480,7 +480,7 @@
    "en_minimo": 0.2208,
    "t1_previo": 3.4937,
    "exceso": -0.5657,
-   "predicho_extra": 0.3513
+   "predicho_extra": 0.0784
   },
   {
    "ciudad": "Medellín",
@@ -488,7 +488,7 @@
    "en_minimo": 0.2235,
    "t1_previo": 3.437,
    "exceso": 0.3288,
-   "predicho_extra": 0.3593
+   "predicho_extra": 0.0802
   },
   {
    "ciudad": "Sincelejo",
@@ -496,7 +496,7 @@
    "en_minimo": 0.2366,
    "t1_previo": 2.4466,
    "exceso": -0.4738,
-   "predicho_extra": 0.3982
+   "predicho_extra": 0.0888
   },
   {
    "ciudad": "Pasto",
@@ -504,7 +504,7 @@
    "en_minimo": 0.249,
    "t1_previo": 2.8968,
    "exceso": -0.3658,
-   "predicho_extra": 0.4349
+   "predicho_extra": 0.097
   },
   {
    "ciudad": "Cali",
@@ -512,7 +512,7 @@
    "en_minimo": 0.2951,
    "t1_previo": 3.0795,
    "exceso": -0.1727,
-   "predicho_extra": 0.5714
+   "predicho_extra": 0.1275
   },
   {
    "ciudad": "Montería",
@@ -520,7 +520,7 @@
    "en_minimo": 0.3042,
    "t1_previo": 2.8584,
    "exceso": -0.0544,
-   "predicho_extra": 0.5985
+   "predicho_extra": 0.1336
   },
   {
    "ciudad": "Neiva",
@@ -528,7 +528,7 @@
    "en_minimo": 0.3243,
    "t1_previo": 2.6446,
    "exceso": 0.1609,
-   "predicho_extra": 0.6579
+   "predicho_extra": 0.1468
   },
   {
    "ciudad": "Bucaramanga",
@@ -536,7 +536,7 @@
    "en_minimo": 0.3298,
    "t1_previo": 3.5334,
    "exceso": 0.0242,
-   "predicho_extra": 0.6742
+   "predicho_extra": 0.1504
   },
   {
    "ciudad": "Villavicencio",
@@ -544,7 +544,7 @@
    "en_minimo": 0.3319,
    "t1_previo": 2.9058,
    "exceso": 0.1338,
-   "predicho_extra": 0.6804
+   "predicho_extra": 0.1518
   },
   {
    "ciudad": "Pereira",
@@ -552,7 +552,7 @@
    "en_minimo": 0.3341,
    "t1_previo": 3.167,
    "exceso": 0.2094,
-   "predicho_extra": 0.6868
+   "predicho_extra": 0.1533
   },
   {
    "ciudad": "Santa Marta",
@@ -560,7 +560,7 @@
    "en_minimo": 0.3385,
    "t1_previo": 3.0527,
    "exceso": -0.1468,
-   "predicho_extra": 0.6999
+   "predicho_extra": 0.1562
   },
   {
    "ciudad": "Ibague",
@@ -568,7 +568,7 @@
    "en_minimo": 0.3396,
    "t1_previo": 3.1304,
    "exceso": 0.449,
-   "predicho_extra": 0.7033
+   "predicho_extra": 0.1569
   },
   {
    "ciudad": "Tunja",
@@ -576,7 +576,7 @@
    "en_minimo": 0.3769,
    "t1_previo": 3.9311,
    "exceso": -0.2801,
-   "predicho_extra": 0.8136
+   "predicho_extra": 0.1816
   },
   {
    "ciudad": "Manizales",
@@ -584,7 +584,7 @@
    "en_minimo": 0.383,
    "t1_previo": 3.3581,
    "exceso": 0.2822,
-   "predicho_extra": 0.8318
+   "predicho_extra": 0.1856
   },
   {
    "ciudad": "Cartagena",
@@ -592,7 +592,7 @@
    "en_minimo": 0.3838,
    "t1_previo": 2.8476,
    "exceso": 0.0698,
-   "predicho_extra": 0.8341
+   "predicho_extra": 0.1861
   },
   {
    "ciudad": "Cúcuta",
@@ -600,7 +600,7 @@
    "en_minimo": 0.4096,
    "t1_previo": 2.9158,
    "exceso": -0.4152,
-   "predicho_extra": 0.9107
+   "predicho_extra": 0.2032
   },
   {
    "ciudad": "Armenia",
@@ -608,7 +608,7 @@
    "en_minimo": 0.4129,
    "t1_previo": 3.1565,
    "exceso": 0.1886,
-   "predicho_extra": 0.9202
+   "predicho_extra": 0.2053
   }
  ]
 }

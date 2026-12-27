@@ -2,162 +2,162 @@
  "aumentos": [
   {
    "anio": 2005,
-   "smmlv": 381500,
-   "aumento": 6.5642,
+   "smmlv": 6,
+   "aumento": -14.2857,
    "inflacion_previa": 5.5022,
-   "real": 1.0621
+   "real": -19.7879
   },
   {
    "anio": 2006,
-   "smmlv": 408000,
-   "aumento": 6.9463,
+   "smmlv": 6,
+   "aumento": 0.0,
    "inflacion_previa": 4.8402,
-   "real": 2.1061
+   "real": -4.8402
   },
   {
    "anio": 2007,
-   "smmlv": 433700,
-   "aumento": 6.299,
+   "smmlv": 6,
+   "aumento": 0.0,
    "inflacion_previa": 4.4804,
-   "real": 1.8186
+   "real": -4.4804
   },
   {
    "anio": 2008,
-   "smmlv": 461500,
-   "aumento": 6.41,
+   "smmlv": 6,
+   "aumento": 0.0,
    "inflacion_previa": 5.6905,
-   "real": 0.7194
+   "real": -5.6905
   },
   {
    "anio": 2009,
-   "smmlv": 496900,
-   "aumento": 7.6706,
+   "smmlv": 7,
+   "aumento": 16.6667,
    "inflacion_previa": 7.6828,
-   "real": -0.0122
+   "real": 8.9839
   },
   {
    "anio": 2010,
-   "smmlv": 515000,
-   "aumento": 3.6426,
+   "smmlv": 3,
+   "aumento": -57.1429,
    "inflacion_previa": 2.0057,
-   "real": 1.6369
+   "real": -59.1486
   },
   {
    "anio": 2011,
-   "smmlv": 535600,
-   "aumento": 4.0,
+   "smmlv": 4,
+   "aumento": 33.3333,
    "inflacion_previa": 3.1601,
-   "real": 0.8399
+   "real": 30.1732
   },
   {
    "anio": 2012,
-   "smmlv": 566700,
-   "aumento": 5.8066,
+   "smmlv": 5,
+   "aumento": 25.0,
    "inflacion_previa": 3.7304,
-   "real": 2.0761
+   "real": 21.2696
   },
   {
    "anio": 2013,
-   "smmlv": 589500,
-   "aumento": 4.0233,
+   "smmlv": 4,
+   "aumento": -20.0,
    "inflacion_previa": 2.4413,
-   "real": 1.582
+   "real": -22.4413
   },
   {
    "anio": 2014,
-   "smmlv": 616000,
-   "aumento": 4.4953,
+   "smmlv": 4,
+   "aumento": 0.0,
    "inflacion_previa": 1.9347,
-   "real": 2.5607
+   "real": -1.9347
   },
   {
    "anio": 2015,
-   "smmlv": 644350,
-   "aumento": 4.6023,
+   "smmlv": 4,
+   "aumento": 0.0,
    "inflacion_previa": 3.6576,
-   "real": 0.9447
+   "real": -3.6576
   },
   {
    "anio": 2016,
-   "smmlv": 689455,
-   "aumento": 7.0001,
+   "smmlv": 7,
+   "aumento": 75.0,
    "inflacion_previa": 6.7661,
-   "real": 0.234
+   "real": 68.2339
   },
   {
    "anio": 2017,
-   "smmlv": 737717,
-   "aumento": 7.0,
+   "smmlv": 7,
+   "aumento": 0.0,
    "inflacion_previa": 5.7467,
-   "real": 1.2533
+   "real": -5.7467
   },
   {
    "anio": 2018,
-   "smmlv": 781242,
-   "aumento": 5.9,
+   "smmlv": 5,
+   "aumento": -28.5714,
    "inflacion_previa": 4.0919,
-   "real": 1.808
+   "real": -32.6634
   },
   {
    "anio": 2019,
-   "smmlv": 828116,
-   "aumento": 5.9999,
+   "smmlv": 6,
+   "aumento": 20.0,
    "inflacion_previa": 3.1779,
-   "real": 2.8221
+   "real": 16.8221
   },
   {
    "anio": 2020,
-   "smmlv": 877803,
-   "aumento": 6.0,
+   "smmlv": 6,
+   "aumento": 0.0,
    "inflacion_previa": 3.8,
-   "real": 2.2
+   "real": -3.8
   },
   {
    "anio": 2021,
-   "smmlv": 908526,
-   "aumento": 3.5,
+   "smmlv": 3,
+   "aumento": -50.0,
    "inflacion_previa": 1.6185,
-   "real": 1.8815
+   "real": -51.6185
   },
   {
    "anio": 2022,
-   "smmlv": 1000000,
-   "aumento": 10.0684,
+   "smmlv": 10,
+   "aumento": 233.3333,
    "inflacion_previa": 5.6219,
-   "real": 4.4465
+   "real": 227.7114
   },
   {
    "anio": 2023,
-   "smmlv": 1160000,
-   "aumento": 16.0,
+   "smmlv": 16,
+   "aumento": 60.0,
    "inflacion_previa": 13.1227,
-   "real": 2.8773
+   "real": 46.8773
   },
   {
    "anio": 2024,
-   "smmlv": 1300000,
-   "aumento": 12.069,
+   "smmlv": 12,
+   "aumento": -25.0,
    "inflacion_previa": 9.2756,
-   "real": 2.7934
+   "real": -34.2756
   },
   {
    "anio": 2025,
-   "smmlv": 1423500,
-   "aumento": 9.5,
+   "smmlv": 9,
+   "aumento": -25.0,
    "inflacion_previa": 5.199,
-   "real": 4.301
+   "real": -30.199
   },
   {
    "anio": 2026,
-   "smmlv": 1750905,
-   "aumento": 23.0,
+   "smmlv": 23,
+   "aumento": 155.5556,
    "inflacion_previa": 5.1008,
-   "real": 17.8992
+   "real": 150.4548
   },
   {
    "anio": 2027,
-   "smmlv": 1927746,
-   "aumento": 10.1,
+   "smmlv": 10,
+   "aumento": -56.5217,
    "inflacion_previa": null,
    "real": null
   }
