@@ -76,21 +76,54 @@ def salario_minimo() -> pd.DataFrame:
     t = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S)
     t = re.sub(r"\{\{esd\|?([^}]*)\}\}", lambda m: m.group(1).replace("|", ""), t)
     t = t.replace("&nbsp;", "").replace(" ", "")
+    bloques = re.split(r"\n\|-", t)
+    # La columna del salario mensual se busca por su encabezado, no por su posición: el 27-dic-2026 la tabla de
+    # Wikipedia había cambiado de columnas y la tercera celda ya no era el salario mensual sino la variación anual
+    # (se leyeron 6, 7 o 3 pesos). Las filas empiezan con el año como encabezado («! 2005»), así que la celda k de
+    # una fila corresponde al encabezado k + 1.
+    cab = [c.split("|")[-1].strip() for linea in bloques[0].splitlines() if linea.startswith("!")
+           for c in linea[1:].split("!!")]
+    mensuales = [i for i, c in enumerate(cab) if "mensual" in c.lower() and "salario" in c.lower()]
+    if len(mensuales) != 1 or mensuales[0] == 0:
+        raise SystemExit(f"la tabla de Wikipedia no tiene una sola columna «Salario mensual»; encabezados: {cab}")
+    columna = mensuales[0] - 1
     filas = []
-    for bloque in re.split(r"\n\|-", t):
+    for bloque in bloques[1:]:
         m = re.match(r"\s*!\s*(\d{4})\s*\n(.*)", bloque, re.S)
         if not m:
             continue
         celdas = [c.strip() for c in re.split(r"\|\||\n\|", "\n" + m.group(2).rstrip())][1:]
-        if len(celdas) < 3:
+        if len(celdas) <= columna:
             continue
-        mensual = re.sub(r"[^\d]", "", celdas[2].split(",")[0])
+        mensual = re.sub(r"[^\d]", "", celdas[columna].split(",")[0])
         if mensual:
             filas.append({"anio": int(m.group(1)), "smmlv": int(mensual)})
     s = pd.DataFrame(filas).drop_duplicates("anio").sort_values("anio")
+    validar_salario(s, cab)
     s["aumento"] = s.smmlv.pct_change() * 100
     s.loc[s.anio.diff() != 1, "aumento"] = None
     return s
+
+
+def validar_salario(s: pd.DataFrame, cab: list[str]) -> None:
+    """Detiene el pipeline si la serie leída no puede ser el salario mínimo mensual en pesos.
+
+    El mínimo nunca bajó en pesos corrientes y desde 2000 supera los 200.000 pesos (260.100 en 2000). Una columna
+    equivocada (porcentajes, tasas de cambio) rompe al menos una de las dos reglas; antes nada lo revisaba y el
+    pipeline llegó a calcular las regresiones con aumentos de −57 %.
+    """
+    malos = []
+    if s.empty:
+        malos.append("no se leyó ninguna fila")
+    else:
+        bajos = s[(s.anio >= 2000) & (s.smmlv < 200_000)]
+        if len(bajos):
+            malos.append(f"salario menor que 200.000 pesos en {bajos.anio.tolist()}")
+        if not s.smmlv.is_monotonic_increasing:
+            malos.append("el salario baja de un año a otro")
+    if malos:
+        muestra = s.tail(5).to_dict("records") if not s.empty else []
+        raise SystemExit(f"la serie del salario mínimo no es plausible ({'; '.join(malos)}). Encabezados: {cab}. Últimas filas: {muestra}")
 
 
 def main() -> None:

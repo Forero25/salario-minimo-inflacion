@@ -104,3 +104,29 @@ def test_salario_minimo_lee_la_tabla_y_no_calcula_aumento_sobre_un_hueco(raw):
     assert s.loc[2023, "aumento"] == pytest.approx(16.0)
     assert pd.isna(s.loc[2025, "aumento"])  # falta 2024: no se compara contra 2023
     assert s.loc[2026, "aumento"] == pytest.approx((1750905 / 1423500 - 1) * 100)
+
+
+def _pagina(raw, cabeceras, filas):
+    texto = "== Tabla por año ==\n{| class=\"wikitable sortable\"\n" + "\n".join(f"! {c}" for c in cabeceras) + "\n"
+    texto += "".join(f"|-\n! {anio}\n| {' || '.join(celdas)}\n" for anio, celdas in filas) + "|}\n"
+    (raw / "wiki_salario_minimo.json").write_text(json.dumps({"parse": {"wikitext": texto}}, ensure_ascii=False), encoding="utf-8")
+
+
+def test_salario_minimo_busca_la_columna_por_su_encabezado(raw):
+    # Sin la tasa de cambio, la tercera celda ya no es el salario mensual sino la variación (así se leyeron 6, 7 y 3).
+    _pagina(raw, ["Año", "Salario diario ($)", "Salario mensual ($)", "Variación % anual", "Inflación anual"],
+            [(2005, ["$12&nbsp;716,67", "$381&nbsp;500", "6,56&nbsp;%", "4,85&nbsp;%"]),
+             (2006, ["$13&nbsp;600", "$408&nbsp;000", "6,95&nbsp;%", "4,48&nbsp;%"])])
+    s = preparar.salario_minimo().set_index("anio")
+    assert s.smmlv.to_dict() == {2005: 381500, 2006: 408000}
+    assert s.loc[2006, "aumento"] == pytest.approx((408000 / 381500 - 1) * 100)
+
+
+def test_salario_minimo_se_detiene_si_la_serie_no_es_plausible(raw):
+    # Una columna de porcentajes con encabezado engañoso: valores pequeños que además bajan.
+    _pagina(raw, ["Año", "Salario mensual (variación)"], [(2005, ["6,56&nbsp;%"]), (2006, ["3,1&nbsp;%"])])
+    with pytest.raises(SystemExit, match=r"no es plausible.*menor que 200\.000.*baja de un año a otro"):
+        preparar.salario_minimo()
+    _pagina(raw, ["Año", "Tasa de cambio", "Variación % anual"], [(2005, ["$2336,99", "6,56&nbsp;%"])])
+    with pytest.raises(SystemExit, match="Salario mensual"):
+        preparar.salario_minimo()
