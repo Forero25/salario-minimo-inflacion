@@ -132,3 +132,25 @@ def test_bis_sin_ningun_pais_resume_los_motivos(monkeypatch, capsys):
     with pytest.raises(SystemExit, match=r"HTTP 404: 2 países; TimeoutError: timed out: 1 país"):
         descargar.bis()
     assert "falta BIS CO (HTTP 404)" in capsys.readouterr().out
+
+
+def test_bis_caido_usa_la_copia_del_release_y_lo_dice(monkeypatch, tmp_path, capsys):
+    copia = "FREQ,REF_AREA,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE\nM,CO,771,2025-01,5.2\n"
+    (tmp_path / "bis_ipc_respaldo.csv").write_text(copia, encoding="utf-8")
+    monkeypatch.setattr(descargar, "PAISES_BIS", ["CO", "PE"])
+    monkeypatch.setattr(descargar, "pedir", lambda url: (None, "HTTP 503"))
+    descargar.bis()
+    assert (tmp_path / "bis_ipc.csv").read_text(encoding="utf-8") == copia
+    assert "respaldo" in (tmp_path / "bis_origen.txt").read_text(encoding="utf-8")
+    assert "HTTP 503: 2 países" in (tmp_path / "bis_origen.txt").read_text(encoding="utf-8")
+    assert "AVISO" in capsys.readouterr().out
+
+
+def test_bis_en_vivo_ignora_la_copia_y_anota_el_origen(monkeypatch, tmp_path):
+    (tmp_path / "bis_ipc_respaldo.csv").write_text("vieja\n", encoding="utf-8")
+    cab = "FREQ,REF_AREA,UNIT_MEASURE,TIME_PERIOD,OBS_VALUE"
+    monkeypatch.setattr(descargar, "PAISES_BIS", ["CO", "PE"])
+    monkeypatch.setattr(descargar, "pedir", lambda url: (f"{cab}\nM,CO,771,2025-01,5.2\n".encode(), "") if "M.CO." in url else (None, "HTTP 404"))
+    descargar.bis()
+    assert "vieja" not in (tmp_path / "bis_ipc.csv").read_text(encoding="utf-8")
+    assert (tmp_path / "bis_origen.txt").read_text(encoding="utf-8") == "BIS en vivo (1 de 2 países)\n"

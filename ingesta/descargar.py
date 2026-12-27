@@ -112,10 +112,21 @@ def bis() -> None:
     if not filas:
         cuenta = {m: sum(v == m for v in motivos.values()) for m in dict.fromkeys(motivos.values())}
         resumen = "; ".join(f"{m}: {n} {'país' if n == 1 else 'países'}" for m, n in cuenta.items())
+        respaldo = RAW / "bis_ipc_respaldo.csv"
+        if respaldo.exists():
+            # El flujo «analisis» deja aquí la última copia buena del release «crudos». Del 24 al 27-dic-2026 el BIS
+            # respondió 503 a todos los países y el análisis entero se caía, aunque esa copia tenía la serie completa.
+            # Se usa y se dice: queda en el registro y en bis_origen.txt. «crudos» no la trae, así que sigue fallando
+            # mientras el BIS no responda y nunca vuelve a publicar una copia vieja como si fuera nueva.
+            (RAW / "bis_ipc.csv").write_bytes(respaldo.read_bytes())
+            (RAW / "bis_origen.txt").write_text(f"respaldo del release crudos (el BIS no respondió: {resumen})\n", encoding="utf-8")
+            print(f"AVISO: el BIS no devolvió ningún país ({resumen}); se usa la copia del release crudos", flush=True)
+            return
         raise SystemExit(f"el BIS no devolvió ningún país ({resumen})")
     cab = filas[0].splitlines()[0]
     with open(RAW / "bis_ipc.csv", "w", encoding="utf-8") as f:
         f.write(cab + "\n" + "\n".join("\n".join(x.splitlines()[1:]) for x in filas) + "\n")
+    (RAW / "bis_origen.txt").write_text(f"BIS en vivo ({len(filas)} de {len(PAISES_BIS)} países)\n", encoding="utf-8")
 
 
 def wikipedia() -> None:

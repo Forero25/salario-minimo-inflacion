@@ -29,6 +29,8 @@ GEIH 2025 (microdatos, en el computador del autor) ──> geih/exposicion.py �
 
 Todo corre en Docker (`Dockerfile`, `correr.sh`) en GitHub Actions el 12 de cada mes.
 
+Si el BIS no devuelve ningún país, el análisis usa la última copia de `bis_ipc.csv` del release «crudos», lo avisa en el registro y lo anota en `data/raw/bis_origen.txt`; el flujo «crudos» no usa esa copia, así que sigue en rojo hasta que el BIS vuelva a responder.
+
 La app: `pip install -r requirements.txt && shiny run app.py`. `python tests/humo_app.py` la abre en un navegador sin pantalla, recorre sus pestañas y falla si alguna muestra un error o deja una gráfica sin dibujar; el flujo «App» lo repite cuando cambian la app o los resultados que lee.
 
 ## Lo que no hace
