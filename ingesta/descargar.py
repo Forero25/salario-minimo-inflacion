@@ -87,16 +87,27 @@ def anexos_actuales(anio: int, mes: int) -> None:
 
 
 def ultimo_publicado() -> tuple[int, int]:
-    """El mes más reciente con anexos publicados (el DANE publica el IPC de un mes en los primeros días del siguiente)."""
+    """El mes más reciente con anexos publicados (el DANE publica el IPC de un mes en los primeros días del siguiente).
+
+    Solo un 404 (o la página HTML que el DANE devuelve para una ruta inexistente) significa «ese mes todavía no está» y
+    lleva a probar el anterior. Si el servidor no responde (tiempo de espera, error de red o 5xx) no tiene sentido
+    seguir con meses más viejos: el 28-dic-2026 el DANE no contestó y la corrida gastó 19 minutos en 4 meses × 3
+    intentos de 90 segundos para terminar en «no encontré anexos recientes», sin decir por qué.
+    """
     t = time.gmtime()
     a, m = t.tm_year, t.tm_mon
+    probados = []
     for _ in range(4):
         m -= 1
         if m == 0:
             a, m = a - 1, 12
-        if bajar(f"{DANE}/operaciones/IPC/{MESES[m - 1]}{a}/anex-IPC-Indices-{MESES[m - 1]}{a}.xlsx"):
+        b, motivo = pedir(f"{DANE}/operaciones/IPC/{MESES[m - 1]}{a}/anex-IPC-Indices-{MESES[m - 1]}{a}.xlsx")
+        if b:
             return a, m
-    raise SystemExit("no encontré anexos recientes del IPC")
+        probados.append(f"{MESES[m - 1]}{a}: {motivo}")
+        if motivo != "HTTP 404" and motivo != "página HTML en vez de datos":
+            raise SystemExit(f"el DANE no respondió al buscar los anexos del IPC ({'; '.join(probados)})")
+    raise SystemExit(f"no encontré anexos recientes del IPC ({'; '.join(probados)})")
 
 
 def bis() -> None:

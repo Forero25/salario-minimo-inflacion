@@ -55,19 +55,40 @@ def test_ultimo_publicado_pasa_de_enero_a_diciembre_del_anio_anterior(monkeypatc
     monkeypatch.setattr(descargar.time, "gmtime", lambda: time.strptime("2027-01-08", "%Y-%m-%d"))
     pedidas = []
 
-    def bajar(url):
+    def pedir(url):
         pedidas.append(url)
-        return b"xlsx" if "nov2026" in url else None   # diciembre todavía no está publicado
-    monkeypatch.setattr(descargar, "bajar", bajar)
+        return (b"xlsx", "") if "nov2026" in url else (None, "HTTP 404")   # diciembre todavía no está publicado
+    monkeypatch.setattr(descargar, "pedir", pedir)
     assert descargar.ultimo_publicado() == (2026, 11)
     assert pedidas[0].endswith("/dic2026/anex-IPC-Indices-dic2026.xlsx")
 
 
 def test_ultimo_publicado_se_detiene_si_no_hay_anexos_en_cuatro_meses(monkeypatch):
     monkeypatch.setattr(descargar.time, "gmtime", lambda: time.strptime("2026-03-02", "%Y-%m-%d"))
-    monkeypatch.setattr(descargar, "bajar", lambda url: None)
-    with pytest.raises(SystemExit):
+    pedidas = []
+    monkeypatch.setattr(descargar, "pedir", lambda url: pedidas.append(url) or (None, "HTTP 404"))
+    with pytest.raises(SystemExit, match=r"no encontré anexos recientes del IPC \(feb2026: HTTP 404; .*nov2025: HTTP 404\)"):
         descargar.ultimo_publicado()
+    assert len(pedidas) == 4
+
+
+@pytest.mark.parametrize("motivo", ["TimeoutError: The read operation timed out", "HTTP 503", "URLError: <urlopen error [Errno -3]>"])
+def test_ultimo_publicado_no_prueba_meses_viejos_si_el_dane_no_responde(monkeypatch, motivo):
+    # Un 404 es «ese mes no está todavía»; un tiempo de espera o un 5xx es el servidor, y ahí se para con el motivo.
+    monkeypatch.setattr(descargar.time, "gmtime", lambda: time.strptime("2026-12-28", "%Y-%m-%d"))
+    pedidas = []
+    monkeypatch.setattr(descargar, "pedir", lambda url: pedidas.append(url) or (None, motivo))
+    with pytest.raises(SystemExit, match="el DANE no respondió") as e:
+        descargar.ultimo_publicado()
+    assert motivo in str(e.value) and "nov2026" in str(e.value)
+    assert len(pedidas) == 1
+
+
+def test_ultimo_publicado_sigue_buscando_si_el_dane_devuelve_su_pagina_html(monkeypatch):
+    monkeypatch.setattr(descargar.time, "gmtime", lambda: time.strptime("2026-12-28", "%Y-%m-%d"))
+    respuestas = iter([(None, "página HTML en vez de datos"), (b"xlsx", "")])
+    monkeypatch.setattr(descargar, "pedir", lambda url: next(respuestas))
+    assert descargar.ultimo_publicado() == (2026, 10)
 
 
 def test_subclases_prueba_las_rutas_alternativas_y_usa_el_mes_actual_solo_este_anio(monkeypatch, tmp_path):
