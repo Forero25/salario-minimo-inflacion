@@ -1,6 +1,7 @@
 """Pruebas de los lectores de ingesta/preparar.py con archivos sintéticos que imitan los anexos del DANE,
 la serie del BIS y la tabla de Wikipedia (no se descarga nada)."""
 import json
+import re
 
 import pandas as pd
 import pytest
@@ -130,3 +131,74 @@ def test_salario_minimo_se_detiene_si_la_serie_no_es_plausible(raw):
     _pagina(raw, ["Año", "Tasa de cambio", "Variación % anual"], [(2005, ["$2336,99", "6,56&nbsp;%"])])
     with pytest.raises(SystemExit, match="Salario mensual"):
         preparar.salario_minimo()
+
+
+def test_salario_minimo_lee_el_encabezado_de_dos_filas(raw):
+    # Disposición de la tabla desde dic-2026: «Salario» abarca «Diario ($)» y «Mensual ($)» en una segunda fila de
+    # encabezado, con rowspan, colspan, notas al pie y enlaces. Las filas de datos mezclan «||» y una celda por línea.
+    texto = """== Tabla por año ==
+{| class="wikitable sortable"
+|+Salario mínimo en Colombia por año<ref>{{cita web|título=Cuadro resumen}}</ref>
+! rowspan="2" width="20" | Año
+! colspan="2" width="70" | Salario
+! colspan="3" width="50" | Variación %
+! colspan="3" |Equivalencia
+! rowspan="2" width="100" | Auxilio de transporte
+($)
+! rowspan="2" width="110" | Salario + auxilio
+($)
+! rowspan="2" |Decreto
+|-
+!Diario ($)
+!Mensual ($)
+!Nominal
+{{refn|group=N|△% (Actual vs. Anterior)}}
+![[Índice de precios al consumidor|IPC]]
+<ref>{{Cita web|url=https://ejemplo.org|título=Inflación}}</ref>
+!Real
+{{refn|group=N|<math>\\left( \\frac{1 + \\text{Var. Nominal}}{1 + \\text{Inflación}} - 1 \\right) \\times 100</math>}}
+!Cambio<small><ref>{{Cita web|url=https://ejemplo.org|título=Cambio}}</ref></small>
+[[Peso (moneda de Colombia)|COP]]/[[Dólar estadounidense|USD]]
+!Salario en US$
+!COP de 11/2026
+|-
+! 2024
+| $43333 || $1&nbsp;300&nbsp;000 || 12,07&nbsp;% || 9,28 %
+|{{increase}}2,58 %
+|$3875|| US$335 || 1 528 332 || $162.000 || $ {{esd|1|462|000}}
+|2292/23
+|-
+! 2025
+|  $46800|| $1&nbsp;423&nbsp;500 || 9,54&nbsp;%<ref>{{Cita publicación|url=https://ejemplo.org|título=Decreto}}</ref> || 5,10 %
+|{{increase}}4,09 %
+|$4121|| US$345,42 || 1 590 802 || $200.000 || $ {{esd|1|623|500}}
+|1572/24
+|-
+!2026
+|
+|$1&nbsp;750&nbsp;905
+|23%
+|
+|{{increase}}17,03 %
+|
+|US$465
+|1 861 737
+|$249.095
+|$ 2 000 000
+|[https://ejemplo.org/decreto 0159/26]
+|}"""
+    (raw / "wiki_salario_minimo.json").write_text(json.dumps({"parse": {"wikitext": texto}}, ensure_ascii=False), encoding="utf-8")
+    bloques = re.split(r"\n\|-", texto)
+    cab, n = preparar.encabezados(bloques)
+    assert n == 2
+    assert cab == ["Año", "Salario Diario ($)", "Salario Mensual ($)", "Variación % Nominal", "Variación % IPC",
+                   "Variación % Real", "Equivalencia Cambio", "Equivalencia Salario en US$", "Equivalencia COP de 11/2026",
+                   "Auxilio de transporte", "Salario + auxilio", "Decreto"]
+    s = preparar.salario_minimo().set_index("anio")
+    assert s.smmlv.to_dict() == {2024: 1300000, 2025: 1423500, 2026: 1750905}
+    assert s.loc[2026, "aumento"] == pytest.approx((1750905 / 1423500 - 1) * 100)
+
+
+def test_encabezados_de_una_fila_no_toman_las_filas_de_datos():
+    bloques = ["{| class=\"wikitable\"\n! Año !! Salario mensual ($)", "\n! 2005\n| $381 500", "\n! 2006\n| $408 000"]
+    assert preparar.encabezados(bloques) == (["Año", "Salario mensual ($)"], 1)

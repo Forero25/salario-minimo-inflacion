@@ -79,16 +79,16 @@ def salario_minimo() -> pd.DataFrame:
     bloques = re.split(r"\n\|-", t)
     # La columna del salario mensual se busca por su encabezado, no por su posición: el 27-dic-2026 la tabla de
     # Wikipedia había cambiado de columnas y la tercera celda ya no era el salario mensual sino la variación anual
-    # (se leyeron 6, 7 o 3 pesos). Las filas empiezan con el año como encabezado («! 2005»), así que la celda k de
-    # una fila corresponde al encabezado k + 1.
-    cab = [c.split("|")[-1].strip() for linea in bloques[0].splitlines() if linea.startswith("!")
-           for c in linea[1:].split("!!")]
+    # (se leyeron 6, 7 o 3 pesos). Desde ese cambio el encabezado ocupa dos filas («Salario» abarca «Diario ($)» y
+    # «Mensual ($)»), así que cada columna se nombra con todos los encabezados que la cubren. Las filas empiezan con
+    # el año como encabezado («! 2005»), así que la celda k de una fila corresponde a la columna k + 1.
+    cab, n_cab = encabezados(bloques)
     mensuales = [i for i, c in enumerate(cab) if "mensual" in c.lower() and "salario" in c.lower()]
     if len(mensuales) != 1 or mensuales[0] == 0:
         raise SystemExit(f"la tabla de Wikipedia no tiene una sola columna «Salario mensual»; encabezados: {cab}")
     columna = mensuales[0] - 1
     filas = []
-    for bloque in bloques[1:]:
+    for bloque in bloques[n_cab:]:
         m = re.match(r"\s*!\s*(\d{4})\s*\n(.*)", bloque, re.S)
         if not m:
             continue
@@ -103,6 +103,62 @@ def salario_minimo() -> pd.DataFrame:
     s["aumento"] = s.smmlv.pct_change() * 100
     s.loc[s.anio.diff() != 1, "aumento"] = None
     return s
+
+
+ANIO_FILA = re.compile(r"\s*!\s*\d{4}\s*(\n|$)")
+
+
+def _celdas_encabezado(bloque: str) -> list[tuple[str, int, int]]:
+    """Celdas «!» de una fila de encabezado: (texto, colspan, rowspan). Solo cuenta la primera línea de cada celda
+    (las siguientes son notas al pie o continuaciones como «($)»)."""
+    celdas = []
+    for linea in bloque.splitlines():
+        if not linea.startswith("!"):
+            continue
+        for c in linea[1:].split("!!"):
+            c = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", c)
+            while re.search(r"\{\{[^{}]*\}\}", c):  # plantillas (notas, citas), también anidadas
+                c = re.sub(r"\{\{[^{}]*\}\}", "", c)
+            c = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", c)  # [[destino|texto]] -> texto
+            atributos, texto = (c.rsplit("|", 1) if "|" in c else ("", c))
+            texto = re.sub(r"<[^>]+>", "", texto).strip()
+            cs = re.search(r'colspan\s*=\s*"?(\d+)', atributos)
+            rs = re.search(r'rowspan\s*=\s*"?(\d+)', atributos)
+            celdas.append((texto, int(cs.group(1)) if cs else 1, int(rs.group(1)) if rs else 1))
+    return celdas
+
+
+def encabezados(bloques: list[str]) -> tuple[list[str], int]:
+    """Nombres de las columnas de la tabla y número de bloques que ocupa el encabezado.
+
+    El encabezado son el primer bloque y los siguientes que solo tienen celdas «!» sin ser una fila de datos (esas
+    empiezan con el año). Con colspan y rowspan cada columna hoja queda nombrada por todos los encabezados que la
+    cubren, de arriba abajo: «Salario Mensual ($)».
+    """
+    filas = [_celdas_encabezado(bloques[0])]
+    n = 1
+    while n < len(bloques):
+        b = bloques[n]
+        lineas = [x for x in b.strip().splitlines() if x.strip()]
+        if not lineas or not lineas[0].startswith("!") or ANIO_FILA.match(b) or any(x.startswith("|") for x in lineas):
+            break
+        filas.append(_celdas_encabezado(b))
+        n += 1
+    nombres: dict[int, list[str]] = {}
+    ocupado: set[tuple[int, int]] = set()
+    for r, celdas in enumerate(filas):
+        c = 0
+        for texto, cs, rs in celdas:
+            while (r, c) in ocupado:
+                c += 1
+            for dc in range(cs):
+                for dr in range(rs):
+                    ocupado.add((r + dr, c + dc))
+                if texto and texto not in nombres.setdefault(c + dc, []):
+                    nombres[c + dc].append(texto)
+            c += cs
+    ancho = max(nombres) + 1 if nombres else 0
+    return [" ".join(nombres.get(i, [])) for i in range(ancho)], n
 
 
 def validar_salario(s: pd.DataFrame, cab: list[str]) -> None:
