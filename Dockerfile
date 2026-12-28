@@ -8,6 +8,7 @@ COPY dbt dbt
 COPY analisis analisis
 COPY geih geih
 COPY tests tests
+COPY README.md .
 COPY entradas entradas
 COPY correr.sh .
 ENV SM_DB=/app/data/salario.duckdb SM_INTERIM=/app/data/interim SM_ENTRADAS=/app/entradas SM_BOLETINES=/app/data/raw/boletines PYTHONWARNINGS=ignore

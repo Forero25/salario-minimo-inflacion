@@ -9,7 +9,7 @@ El salario mínimo de 2026 subió 23 %, casi 18 puntos por encima de la inflaci�
 
 ## Lo que encontré
 
-Las cifras salen de `resultados/*.json`, que el pipeline recalcula cada mes cuando el DANE publica el IPC.
+Las cifras salen de `resultados/*.json`, que el pipeline recalcula cada mes cuando el DANE publica el IPC. Una prueba (`tests/test_readme.py`) compara este resumen con esos archivos: si una corrida mueve una cifra, el pipeline se detiene y no publica resultados hasta que el README diga lo mismo.
 
 - **Ciudades:** las ciudades con más asalariados en el mínimo tuvieron más inflación de enero a marzo en los años de aumento real grande. En 2026 eso se traduce en cerca de 0,9 puntos más entre la ciudad más expuesta (Armenia) y la menos expuesta (Florencia). El placebo (julio a septiembre) no muestra nada. Es evidencia moderada: descansa casi toda en 2026 y la inferencia por permutación da p ≈ 0,05.
 - **Productos:** el mismo diseño entre las 187 subclases del IPC que quedan sin el arriendo imputado, según la exposición del sector que las produce, no encuentra efecto. Los servicios intensivos en trabajo (servicio doméstico, restaurantes, peluquerías, administración de edificios) sí subieron más en 2026 que en años anteriores.
