@@ -1,0 +1,22 @@
+name: README
+# tests/test_readme.py compara «Lo que encontré» con resultados/*.json. Dentro del pipeline corre al final de cada
+# corrida de «analisis», pero ese flujo no se dispara con un cambio al README: sin este, un README editado a mano (por
+# ejemplo, para ponerlo al día con resultados nuevos) solo se revisaría en la corrida del mes siguiente.
+on:
+  push:
+    branches: [main]
+    paths: ["README.md", "resultados/**", "tests/test_readme.py", ".github/workflows/readme.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest
+      - name: El README dice lo mismo que resultados/*.json
+        run: python -m pytest -q tests/test_readme.py
