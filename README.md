@@ -6,6 +6,7 @@ El salario mínimo de 2026 subió 23 %, casi 18 puntos por encima de la inflaci�
 - **Artículo:** [en español](https://nicolasforero.pages.dev/escritos/salario-minimo-inflacion/) y [en inglés](https://nicolasforero.pages.dev/en/writing/minimum-wage-inflation/)
 - **App interactiva** (Shiny for Python): `app.py`, publicada en [Posit Connect Cloud](https://01a1f582-eeca-5936-2663-68dc6a93f083.share.connect.posit.cloud/).
 - **Método detallado:** [METODO.md](METODO.md)
+- **Modelo teórico:** [TEORIA.md](TEORIA.md): de dónde sale la regresión, qué más debería verse en los datos y qué parte no cuadra.
 
 ## Lo que encontré
 
@@ -24,7 +25,7 @@ GEIH 2025 (microdatos, en el computador del autor) ──> geih/exposicion.py �
                                    │
           ingesta/preparar.py ──> dbt + DuckDB: staging.* y marts.* (paneles, validación Laspeyres) + 18 pruebas
                                    │
-          analisis/ (contexto, ciudades, productos, sintetico, texto) ──> resultados/*.json, publicado/*.csv ──> app.py
+          analisis/ (contexto, ciudades, productos, sintetico, texto, teoria) ──> resultados/*.json, publicado/*.csv ──> app.py
 ```
 
 Todo corre en Docker (`Dockerfile`, `correr.sh`) en GitHub Actions el 12 de cada mes.
