@@ -2,7 +2,7 @@
  "indexacion": {
   "beta_pasada": 0.0046,
   "ee": 0.101,
-  "p": 0.9633,
+  "p": 0.9635,
   "ic_bajo": -0.1934,
   "ic_alto": 0.2026,
   "p_sin_indexacion": 0.0796,
@@ -11,8 +11,8 @@
   "nominal_estimado": 0.1161
  },
  "persistencia": {
-  "razon": -0.292,
-  "razon_alta": 0.5246,
+  "razon": -0.2919,
+  "razon_alta": 0.5249,
   "h_minima": 0.1019,
   "ee_t3": 0.054,
   "esperado_t3": [
@@ -41,19 +41,19 @@
  "disenos": {
   "omega": 0.3674,
   "beta_ciudades": 0.1655,
-  "traspaso_implicito": 0.4504,
-  "traspaso_bajo": 0.0571,
-  "traspaso_alto": 0.8437,
+  "traspaso_implicito": 0.4503,
+  "traspaso_bajo": 0.057,
+  "traspaso_alto": 0.8436,
   "todas": {
-   "beta": -0.0825,
-   "ic_bajo": -0.6773,
-   "ic_alto": 0.5123,
+   "beta": -0.0824,
+   "ic_bajo": -0.6772,
+   "ic_alto": 0.5124,
    "contiene": true
   },
   "nucleo": {
-   "beta": -0.3565,
-   "ic_bajo": -0.8501,
-   "ic_alto": 0.137,
+   "beta": -0.3566,
+   "ic_bajo": -0.8502,
+   "ic_alto": 0.1371,
    "contiene": false
   }
  }
